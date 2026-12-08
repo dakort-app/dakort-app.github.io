@@ -1,0 +1,957 @@
+# Dakort docs, full text
+
+Source: https://dakort-app.github.io/
+
+
+---
+
+## Dakort: Claude Code and Codex in your browser, in one Go binary
+
+URL: https://dakort-app.github.io/
+
+## Claude Code and Codex in your browser, in one 6 MB Go binary
+
+Dakort is an open-source page around Claude Code and Codex that runs on your own computer and opens in your browser. Each project is a browser tab, its sessions are tabs inside it, and the files the agent is working on open beside the conversation.
+
+When an agent finishes, the browser tab's icon changes, so the tab strip alone tells you which project wants you. The same page opens on your phone over Tailscale.
+
+**No account. No telemetry. MIT.**
+
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+
+
+### How it works
+
+Dakort is a small server on your computer and a page in your browser. The server reads the session files Claude Code and Codex already keep, and watches them, so a session you start in a terminal shows up in Dakort as it goes. Each message you send runs the CLI for one turn in the project's folder, `claude -p --resume` or Codex's app-server, and streams the result to the page.
+
+It is one Go binary with the page inside and two dependencies: a 6 MB download, ready in about half a second, about 60 MB of memory with 16 projects and 459 sessions open. No Electron, no Node, nothing else to install. The CLIs run only while a turn runs. Dakort has no account or keys of its own, so the agents use your own Claude or ChatGPT plan, or an API key.
+
+
+### What you get
+
+- **Projects as browser tabs.** Each with its own session tabs and files. A project whose agent is working, or has finished since you looked, shows it in its row, its session tab and the browser's tab icon.
+- **Claude Code and Codex.** Model, effort and permission mode per session. Permission requests are cards: Allow or Deny.
+- **Files beside the agent.** Code, editable and saved with Ctrl+S. PDFs with search and SyncTeX both ways. Word documents as pages. Excel workbooks as sheets. CSV as tables. Images, SVG, video, audio. Archives as a tree. A file the agent changes re-renders at once.
+- **What changed, as git sees it.** Changed files coloured in the explorer as VS Code does, and a Changes list of what is not pushed yet, with a diff against the remote.
+- **Terminals.** A panel under the editor with as many shells as you like in the project's folder.
+- **An eye on cost.** Each session shows how full its context is and how long its prompt cache stays warm.
+- **Alongside the terminal.** A session you drive in the terminal shows live, and one started in Dakort can be resumed in the terminal.
+- **The same page on a phone.** One pane, the explorer as a drawer, the same tabs. Light and dark themes.
+
+### FAQ
+
+#### Is Dakort free?
+
+Yes. Dakort is open source under the MIT license. It has no account or keys of its own. Claude Code needs a Claude Pro, Max, Team or Enterprise plan or an API key, and Codex needs a ChatGPT Plus, Pro, Business, Edu or Enterprise plan or an API key.
+
+#### Does it change my Claude Code or Codex setup?
+
+No. It reads the session files the CLIs keep and runs the CLIs for each turn, so the sessions are written by the CLIs, as in a terminal. Uninstalling removes the service and leaves your sessions where they were. If neither CLI is installed, `dakort setup` asks which one you want and runs that vendor's own installer.
+
+#### Does the computer have to stay on?
+
+Yes. The agents run on it, and Dakort is the page in front of them. The phone is a window, not a second computer.
+
+#### Which systems does it run on?
+
+macOS, Windows and Linux. Homebrew on macOS, Scoop or a zip on Windows, and a .deb, .rpm or .tar.gz on Linux, for amd64 and arm64.
+
+#### Is Dakort made by Anthropic or OpenAI?
+
+No. Dakort is an independent project. It is not affiliated with Anthropic or OpenAI.
+
+---
+
+## The best GUI for Claude Code? A web UI built around projects | Dakort
+
+URL: https://dakort-app.github.io/claude-code-gui/
+
+## A GUI and web UI for Claude Code
+
+The best GUI for Claude Code depends on how you work, and if you run several projects at once and want to see the files the agent changes, Dakort is built for that. It is a web UI that runs on your own computer: each project is a browser tab, its Claude Code sessions are tabs inside it, and the files the agent is working on open beside the conversation.
+
+Dakort runs the official `claude` CLI under your own login, so your sessions, plan and settings are the same ones you use in the terminal. Codex works in the same page.
+
+### How it works
+
+Dakort is a small server on your computer and a page in your browser. The server reads the session files Claude Code keeps and watches them, so a session you start in a terminal shows up as it goes. Each message you send runs `claude -p --resume` for one turn in the project's folder and streams the result to the page. The CLI runs only while a turn runs.
+
+It is one Go binary with the page inside. There is no Electron app to install, because the browser is already open.
+
+### What the GUI adds to the terminal
+
+- **Projects as browser tabs.** Each project has its own session tabs and files. A project whose agent is working, or has finished since you looked, shows it in its row, its session tab and the browser's tab icon.
+- **Files beside the chat.** Code you can edit and save with Ctrl+S, PDFs with search and SyncTeX, Word documents as pages, Excel workbooks as sheets, CSV as tables, images, SVG, video, audio, and archives as a tree. A file the agent changes re-renders at once.
+- **Permission cards.** Permission requests show as cards with Allow and Deny. Model, effort and permission mode are set per session.
+- **Git changes.** In a git repository the explorer colours changed files as VS Code does, and Changes lists what is not pushed yet, with the branch and how far ahead it is. A tap shows a file's diff against the remote.
+- **Terminals.** A panel under the editor with as many shells as you like in the project's folder. They keep running while the panel is hidden or the page reloads.
+- **Context and cache.** Each session shows how full its context is and how long its prompt cache stays warm. A big session left idle is compacted before the cache goes cold, on by default and off per session.
+- **Your phone.** The same page opens on a phone over Tailscale. See [Claude Code on your phone](https://dakort-app.github.io/claude-code-on-your-phone/).
+
+### What stays the same
+
+Sessions are still written by the CLI, as in a terminal. A session you drive in the terminal shows live in Dakort, marked as open elsewhere so you do not write to it twice. A session started in Dakort can be resumed in the terminal. Uninstalling Dakort leaves your sessions where they were.
+
+### Other Claude Code GUIs
+
+Other tools take different shapes, and each does some things Dakort does not. The comparisons below say what each one does well:
+
+- [Claude Desktop](https://dakort-app.github.io/claude-desktop-alternative/), Anthropic's own app
+- [CloudCLI (Claude Code UI)](https://dakort-app.github.io/cloudcli-alternative/), a web UI with a hosted option and plugins
+- [opcode (formerly Claudia)](https://dakort-app.github.io/opcode-alternative/), a desktop app with custom agents and checkpoints
+
+### FAQ
+
+#### Do I need an API key to use Dakort with Claude Code?
+
+No. Dakort runs the claude CLI you already signed in to, so it uses your Claude Pro, Max, Team or Enterprise plan. An API key works too. The free Claude plan does not include Claude Code.
+
+#### Is Dakort an Electron app?
+
+No. It is one Go binary with the page inside, and it opens in the browser you already have.
+
+#### Can I keep using Claude Code in the terminal?
+
+Yes. Terminal sessions show up live in Dakort, and sessions started in Dakort can be resumed in the terminal.
+
+#### Does it work with Codex?
+
+Yes. Claude Code and Codex sessions sit side by side in the same project. See [Claude Code and Codex together](https://dakort-app.github.io/claude-code-and-codex-together/).
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+---
+
+## How to use Claude Code from your phone | Dakort
+
+URL: https://dakort-app.github.io/claude-code-on-your-phone/
+
+## Claude Code on your phone
+
+To use Claude Code from your phone, run Dakort on your computer and open the same page on the phone over Tailscale, a private network between your own devices. You scan a one-time QR code from the Other devices panel, and the phone opens Dakort logged in, with your projects, sessions and files.
+
+The agents keep running on the computer. The phone is a window onto them, not a second computer, so the computer has to stay on.
+
+### Set it up
+
+Tailscale is free for personal use and needs no router settings, no port forwarding and no public address. Only devices signed in to your Tailscale account can see the computer at all.
+
+1. Install Tailscale on the computer and on the phone, from tailscale.com/download or the app store, and sign both in with the same account.
+2. In Dakort on the computer, open **Other devices** in the settings (the gear). It shows a QR code.
+3. Scan it with the phone's camera. Dakort opens on the phone, logged in, with no password to choose or type.
+
+A code works once, for ten minutes, and the panel makes a new one when you need it. If Tailscale is off or missing, the panel says so. Dakort picks Tailscale up when it is installed later.
+
+For a device without a camera, the panel also shows the computer's address. Open it there and log in with a password, set in the same panel.
+
+### Add it to the home screen
+
+Once the phone is logged in, add the page to the home screen and Dakort opens full screen, with its own icon, like an app.
+
+- **iPhone:** Share, then Add to Home Screen.
+- **Android:** the browser menu, then Add to Home screen or Install. The install offer on Android needs HTTPS, so run `dakort setup -https` first.
+
+### What it looks like on a phone
+
+The same page in one pane. The explorer is a drawer, and the session tabs are the same as on the computer. The terminal takes the screen too, with a row of the keys a phone lacks: Esc, Ctrl, Tab and the arrows. Light and dark themes both work.
+
+If Claude Code or Codex asks you to sign in again, the page shows the agent's own sign-in link, and that works from the phone as well.
+
+### HTTPS and the lock icon
+
+The connection is encrypted by Tailscale itself, and the page goes over plain HTTP inside it. For HTTPS on the tailnet, with the lock icon, `dakort setup -https` puts Dakort behind Tailscale Serve. That needs HTTPS certificates enabled in your Tailscale admin console.
+
+### Without Tailscale
+
+On a home network you can instead run `dakort setup -expose 192.168.1.20:3002`, with the computer's own address on that network. Anyone on the network then gets the login page, and the password is all that stands between them and the computer, so Tailscale is the better way. Five wrong passwords close the login for five minutes.
+
+### FAQ
+
+#### Is Claude Code exposed to the internet?
+
+No. Dakort listens on the computer and its Tailscale addresses only. Only devices signed in to your Tailscale account can reach it.
+
+#### Does the computer have to stay on?
+
+Yes. The agents run on the computer, and the phone is a window onto them.
+
+#### Do I need a password on the phone?
+
+No. Scanning the one-time QR code logs the phone in. A password is optional, for devices without a camera.
+
+#### Does it work with Codex on the phone too?
+
+Yes. The phone shows the same page as the computer, with Claude Code and Codex sessions.
+
+#### What if the phone asks me to log in again?
+
+The browser lost its cookie, after a cleared history or in a new browser. Scan a fresh code from Other devices on the computer, or log in with the password if you set one.
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+---
+
+## Claude Code and Codex in one app | Dakort
+
+URL: https://dakort-app.github.io/claude-code-and-codex-together/
+
+## Claude Code and Codex in one app
+
+Yes. Dakort shows Claude Code and Codex sessions in one page, grouped by project, so a project's sessions from either agent are tabs inside the same browser tab, with the project's files beside them.
+
+Each agent runs through its own official CLI under its own login. Dakort is the page around them and has no keys or accounts of its own.
+
+### Why one page
+
+Codex's apps have a shape of their own, so someone on both agents learns two of everything. In Dakort both agents share one layout: the same project tabs, the same session tabs, the same files and terminals, and the same tab icon when one of them finishes.
+
+### How it works
+
+The server reads the session files Claude Code and Codex keep, and watches them, so a session started in a terminal shows up as it goes. Each message you send runs one turn: `claude -p --resume` for Claude Code, Codex's app-server for Codex. The result streams to the page.
+
+Each session has its own model, effort and permission mode. Permission requests from either agent show as cards with Allow and Deny.
+
+### What each agent needs
+
+| Agent | Plan | Install |
+|---|---|---|
+| Claude Code | Claude Pro, Max, Team or Enterprise, or an API key. The free plan does not include it. | `curl -fsSL https://claude.ai/install.sh \| bash` on macOS and Linux, then run `claude` in a project folder and sign in |
+| Codex | ChatGPT Plus, Pro, Business, Edu or Enterprise, or an API key | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` on macOS and Linux, then run `codex` and choose "Sign in with ChatGPT" |
+
+On Windows, Claude Code installs with `irm https://claude.ai/install.ps1 | iex` in PowerShell, and Codex with `powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"`.
+
+If you install an agent after Dakort, run `dakort setup` again so it finds it. If you send a message to an agent that is not installed, the page says which command to run.
+
+### Signing in again
+
+Claude's login lasts about a month, so expect a sign-in now and then. The page offers it: it shows the agent's own sign-in link, then either takes the code the Claude page gives you or shows the code the Codex page asks for. Both work from a phone.
+
+### FAQ
+
+#### Do I need both Claude Code and Codex?
+
+No. Dakort works with Claude Code, with Codex, or with both.
+
+#### Does Dakort need its own API key?
+
+No. It runs the claude and codex CLIs you installed, so they use the plan or API key you already signed in with.
+
+#### Can I start a Codex session in the terminal and continue it in Dakort?
+
+Yes. Dakort reads the CLIs' own session files, so terminal sessions show up live, and sessions started in Dakort can be resumed in the terminal.
+
+#### Does Dakort support other agents?
+
+Dakort supports Claude Code and Codex.
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+---
+
+## Manage multiple Claude Code sessions across projects | Dakort
+
+URL: https://dakort-app.github.io/multiple-claude-code-sessions/
+
+## Many Claude Code sessions, many projects
+
+Dakort groups every Claude Code and Codex session on your computer by project: each project is a browser tab, and its sessions are tabs inside it. When an agent finishes, that project's browser tab icon changes, so the tab strip tells you which session finished and which project wants you.
+
+Sessions you started in a terminal show up too, because Dakort reads the session files the CLIs already keep.
+
+### The problem it solves
+
+Try four projects at once, each with three or four Claude Code sessions. In the terminal that is a dozen windows, and nothing tells you which one just finished. In VS Code it is four heavy windows with the agent in a side panel.
+
+Claude Code and Codex already store your work by project. Dakort follows the same shape, so a project in Dakort is the same thing as a project in the CLI.
+
+### How you see which session finished
+
+A project whose agent is working, or has finished since you looked, shows it in three places:
+
+- its row in the project list
+- its session tab inside the project
+- the browser tab's icon, so you can see it from any other tab or window
+
+### Working with many sessions
+
+- **Terminal sessions, live.** A session you drive in the terminal shows live in Dakort, marked as open elsewhere so you do not write to it twice. A session started in Dakort can be resumed in the terminal.
+- **No idle processes.** The CLIs run only while a turn runs. A session waiting for you is a file on disk, not a running program.
+- **Cost per session.** Each session shows how full its context is and how long its prompt cache stays warm, which is what decides what the next message costs. A big session left idle is compacted before the cache goes cold, so coming back after a break is cheap. On by default, off per session.
+- **Settings per session.** Model, effort and permission mode are set per session.
+- **Trash with undo.** Deleted sessions go to a trash, and you can bring them back.
+- **Both agents.** Claude Code and Codex sessions sit side by side in the same project.
+
+### FAQ
+
+#### How do I know which Claude Code session finished?
+
+The browser tab's icon for that project changes when one of its agents is done. Inside the project, the session tab shows it too.
+
+#### Do sessions I started in the terminal show up?
+
+Yes. Dakort reads and watches the CLIs' session files, so terminal sessions show live, marked as open elsewhere.
+
+#### Do idle sessions keep processes running?
+
+No. Dakort runs the CLI for one turn per message, and the CLI runs only while that turn runs.
+
+#### What happens when I delete a session?
+
+It goes to a trash with undo.
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+---
+
+## A Claude Desktop alternative that shows terminal sessions | Dakort
+
+URL: https://dakort-app.github.io/claude-desktop-alternative/
+
+## A Claude Desktop alternative for Claude Code sessions
+
+Dakort shows every Claude Code and Codex session the CLIs have on disk, including the ones you started in a terminal, grouped by project. Claude Desktop is session-centric: one list of sessions with a folder attached to each, and it lists only the sessions it started itself.
+
+Dakort is project-centric, which is how Claude Code and Codex store your work anyway. A project is a browser tab, and its sessions are tabs inside it.
+
+### The difference at a glance
+
+| | Claude Desktop | Dakort |
+|---|---|---|
+| Shape | One list of sessions, each with a folder attached | Projects as browser tabs, sessions as tabs inside each |
+| Sessions shown | Only the sessions it started itself | Every session the CLIs have on disk, terminal ones included |
+| Codex | No | Yes, beside Claude Code in the same project |
+| Files beside the agent | No | Code, PDF, Word, Excel, CSV, images and more, re-rendered when the agent changes them |
+| Phone | No phone page | The same page on your phone over Tailscale |
+
+### When Claude Desktop is enough
+
+Claude Desktop is Anthropic's own app. If you work in one project at a time, only with Claude, and do not need the files in view or a phone page, its single list of sessions may be all you need.
+
+### When Dakort fits better
+
+- You run several projects at once and want to see which one just finished.
+- You start sessions in the terminal and want them in the same window as the rest.
+- You use Codex as well as Claude Code.
+- You want the file the agent is changing open beside the chat, a PDF or a Word document included.
+- You want the same sessions on your phone.
+
+Dakort runs the official `claude` CLI under your own login, so it uses the same Claude plan you use in the terminal. Your sessions and settings stay as the CLI keeps them.
+
+### FAQ
+
+#### Why doesn't Claude Desktop show my terminal sessions?
+
+Claude Desktop lists only the sessions it started itself. Dakort reads the session files the Claude Code CLI keeps, so sessions started in a terminal show up too.
+
+#### Does Dakort use my Claude subscription?
+
+Yes. It runs the claude CLI you installed and signed in to, one turn per message, as a terminal would. That needs a Claude Pro, Max, Team or Enterprise plan, or an API key.
+
+#### Can I use Dakort on my phone?
+
+Yes, over Tailscale. Scan a one-time QR code from the Other devices panel and the phone is logged in. See [Claude Code on your phone](https://dakort-app.github.io/claude-code-on-your-phone/).
+
+#### Does Dakort replace Claude Code?
+
+No. Dakort is the page around Claude Code and Codex. The agents still do the work, through their own CLIs.
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+---
+
+## CloudCLI (Claude Code UI) alternative | Dakort
+
+URL: https://dakort-app.github.io/cloudcli-alternative/
+
+## An alternative to CloudCLI (Claude Code UI)
+
+Dakort is an open-source alternative to CloudCLI (siteboon/claudecodeui) for people who want each project as a browser tab, with the files the agent changes open beside the chat. Both are open-source web UIs that can run agents on your own computer, use your own subscriptions and work on a phone, so the choice comes down to shape and extras.
+
+CloudCLI is a capable, popular project with things Dakort does not have. This page sets the two side by side, from each project's own README, so you can pick.
+
+### What CloudCLI does well
+
+From the CloudCLI README:
+
+- **More agents.** Claude Code, Cursor CLI and Codex.
+- **A hosted option.** CloudCLI Cloud runs the agents in the cloud, so your machine does not have to stay on. It is paid, starting at 7 euros a month. The self-hosted version is free.
+- **Git you can act on.** Stage and commit changes, and switch branches, from the UI.
+- **Plugins.** A plugin system adds tabs, backend services and integrations, with a list of community plugins.
+- **MCP and settings.** MCP servers and tool permissions changed in the UI are written to your Claude Code config.
+- **More around the agent.** Browser sessions for web research and testing, a REST API, an experimental Docker sandbox mode with hypervisor-level isolation, and an optional desktop companion app.
+- **Quick to try.** `npx @cloudcli-ai/cloudcli` with Node.js 22 or later.
+
+### Where Dakort differs
+
+- **Projects as browser tabs.** Each project is its own browser tab, with its sessions as tabs inside it. When an agent finishes, the browser tab's icon changes, so the tab strip tells you which project wants you.
+- **Files beside the agent, with real viewers.** PDFs with search and SyncTeX both ways, Word documents as pages, Excel workbooks as sheets with their colours and formats, CSV as tables, images, SVG, video, audio and archives. A file the agent changes re-renders at once.
+- **One Go binary.** The page is inside the binary. Install with Homebrew, Scoop, a .deb, .rpm or .tar.gz. No Node.js needed.
+- **Phone by QR code over Tailscale.** Dakort listens on the computer and its Tailscale addresses only, and the phone logs in by scanning a one-time QR code.
+- **Terminal sessions, both ways.** A session you drive in the terminal shows live, marked as open elsewhere, and a session started in Dakort can be resumed in the terminal.
+- **Context and cache.** Each session shows how full its context is and how long its prompt cache stays warm, and big idle sessions are compacted before the cache goes cold.
+- **License.** Dakort is MIT. CloudCLI is AGPL-3.0.
+
+### Side by side
+
+| | CloudCLI (self-hosted) | Dakort |
+|---|---|---|
+| Agents | Claude Code, Cursor CLI, Codex | Claude Code, Codex |
+| Layout | Project overview and chat in one app | Each project a browser tab, sessions as tabs inside |
+| Files | File tree with syntax highlighting and live editing | Code editor plus viewers for PDF (SyncTeX), Word, Excel, CSV, media, archives |
+| Git | View, stage, commit, switch branches | Changed files coloured, unpushed changes, diff against the remote |
+| Phone | Any browser on your network at your IP and port | Over Tailscale, logged in by one-time QR code or password |
+| Hosted option | CloudCLI Cloud, paid | None. It runs on your computer only |
+| Extend it | Plugins, REST API | No plugin system |
+| Install | npm or npx, Node.js 22+ | Homebrew, Scoop, .deb, .rpm, .tar.gz |
+| License | AGPL-3.0 | MIT |
+
+CloudCLI facts are from its [README](https://github.com/siteboon/claudecodeui) as read on 30 November 2026.
+
+### Which to pick
+
+Pick CloudCLI if you want Cursor CLI support, a hosted environment that keeps running with your laptop closed, plugins, or git commits from the UI. Pick Dakort if you run many projects at once and want them as browser tabs, want the files the agent changes open beside the chat, or want a single binary with no Node.js.
+
+### FAQ
+
+#### Is Dakort a hosted service like CloudCLI Cloud?
+
+No. Dakort runs only on your own computer and has no account. Your phone reaches it over Tailscale.
+
+#### Does Dakort support Cursor CLI?
+
+No. Dakort supports Claude Code and Codex.
+
+#### Do both use my own Claude subscription?
+
+Yes. CloudCLI's README says it uses your own AI subscriptions. Dakort runs the official claude and codex CLIs under your own login.
+
+#### What license is each under?
+
+Dakort is MIT. CloudCLI is AGPL-3.0.
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+---
+
+## opcode (formerly Claudia) alternative | Dakort
+
+URL: https://dakort-app.github.io/opcode-alternative/
+
+## An alternative to opcode (formerly Claudia)
+
+Dakort is an alternative to opcode for people who want a page in the browser rather than a desktop app, with Codex as well as Claude Code and the same page on their phone. opcode, formerly Claudia, is a desktop app for Claude Code built with Tauri, with custom agents, a usage dashboard, MCP server management and session checkpoints.
+
+The two overlap less than their names suggest. opcode is a toolkit around Claude Code. Dakort is a workspace for running many projects with the files in view.
+
+### What opcode does well
+
+From the opcode README:
+
+- **Custom agents.** Create agents with their own system prompts, models and file and network permissions, and run them in the background with logs of each run.
+- **Usage analytics.** Cost and tokens by model, project and date, with charts and export.
+- **MCP server management.** Add servers from the UI or from JSON, test connections, and import from Claude Desktop.
+- **Checkpoints.** Make checkpoints in a session, browse them on a branching timeline, restore one, fork from it, and diff between them.
+- **CLAUDE.md editing.** A built-in editor with live preview, and a scanner that finds every CLAUDE.md in your projects.
+- **Privacy.** It keeps data on your machine and has no telemetry.
+
+### Where Dakort differs
+
+- **Browser, desktop and phone.** Dakort is a page in your browser, served by a small server on your computer. The same page opens on your phone over Tailscale, logged in by a one-time QR code.
+- **Claude Code and Codex.** Both agents' sessions sit side by side in each project. opcode's README covers Claude Code.
+- **Projects as browser tabs.** Each project is a browser tab, and its icon changes when an agent finishes.
+- **Files beside the agent.** Code you can edit, PDFs with SyncTeX both ways, Word, Excel, CSV, images, video, audio and archives, re-rendered when the agent changes them.
+- **Terminal sessions live.** Sessions you drive in the terminal show as they go, and sessions started in Dakort resume in the terminal.
+- **Install.** Homebrew on macOS, Scoop on Windows, a .deb, .rpm or .tar.gz on Linux. opcode's README documents building from source with Rust and Bun, and its release page has builds from August 2025 (v0.2.0).
+- **License.** Dakort is MIT. opcode is AGPL-3.0.
+
+### Side by side
+
+| | opcode | Dakort |
+|---|---|---|
+| Form | Desktop app (Tauri) | Go server and a browser page |
+| Agents | Claude Code | Claude Code, Codex |
+| Phone | Not covered in its README | Same page over Tailscale |
+| Custom agents | Yes | No |
+| Checkpoints and timeline | Yes | No |
+| Usage | Cost and token dashboard | Context fill and cache warmth per session |
+| MCP management | Yes | No |
+| Files beside the chat | Not covered in its README | Code, PDF, Word, Excel, CSV, media, archives |
+| License | AGPL-3.0 | MIT |
+
+opcode facts are from its [README](https://github.com/winfunc/opcode) and release page as read on 30 November 2026.
+
+### Which to pick
+
+Pick opcode if you want custom agents, checkpoints you can fork and diff, a cost dashboard, or an MCP manager in a desktop window. Pick Dakort if you want your projects as browser tabs, Codex alongside Claude Code, the files the agent changes in view, and the same page on your phone.
+
+### FAQ
+
+#### Is opcode the same as Claudia?
+
+Yes. opcode's first release, v0.1.0 in August 2025, shipped as Claudia. The next one, v0.2.0, carries the opcode name.
+
+#### Does Dakort have custom agents like opcode?
+
+No. Dakort runs Claude Code and Codex as they are, with model, effort and permission mode set per session.
+
+#### Can I use Dakort on my phone?
+
+Yes. Open Other devices on the computer and scan the one-time QR code with the phone, over Tailscale.
+
+#### What license is each under?
+
+Dakort is MIT. opcode is AGPL-3.0.
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+---
+
+## Claude Code with LaTeX: the PDF beside the agent | Dakort
+
+URL: https://dakort-app.github.io/claude-code-latex/
+
+## Claude Code with LaTeX, the PDF beside the agent
+
+In Dakort the PDF opens beside the Claude Code conversation and re-renders as it is recompiled, with SyncTeX both ways. You ask the agent to fix a section, it edits the .tex file and recompiles, and the PDF next to the chat updates.
+
+In a terminal, or in most agent apps, a LaTeX project gets no view of its files at all. You switch to a PDF viewer to see what the agent did.
+
+
+### How it works
+
+Dakort shows a project's files beside its sessions. When the agent changes a file, the view re-renders at once, so the PDF you have open updates when it is rebuilt.
+
+SyncTeX links a spot in the PDF to the line of source that produced it. Dakort supports it both ways, so you can go from the PDF to the source and from the source to the PDF.
+
+The PDF view has search. The .tex files open in the code editor, where you can make your own edits and save with Ctrl+S.
+
+### More than LaTeX
+
+The same view covers other document projects:
+
+- **Word documents** open as pages.
+- **Excel workbooks** open as sheets, with their colours and formats.
+- **CSV files** open as tables.
+- **Images, SVG, video and audio** open in place.
+- **Archives** open as a tree.
+
+### On a phone
+
+The same page opens on your phone over Tailscale, files included. The explorer becomes a drawer, so you can check the PDF while the agent works on the computer.
+
+### FAQ
+
+#### Can I see the PDF while Claude Code edits my LaTeX?
+
+Yes. The PDF opens beside the conversation and re-renders when it is recompiled.
+
+#### Does Dakort support SyncTeX?
+
+Yes, both ways, between the PDF and the source.
+
+#### Can I edit the .tex file myself?
+
+Yes. Code files open in an editor, and Ctrl+S saves.
+
+#### Does it work with Codex too?
+
+Yes. Files open beside the sessions of either agent.
+
+#### Can I search the PDF?
+
+Yes. The PDF view has search.
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+---
+
+## Is Dakort safe? Network, login and telemetry | Dakort
+
+URL: https://dakort-app.github.io/security/
+
+## Security: what can reach Dakort
+
+Dakort listens on your own computer and your Tailscale addresses only, and refuses other addresses unless you ask. Another device logs in by scanning a one-time QR code or with a password you set, and the only request Dakort makes to the internet is an update check against GitHub's releases every six hours.
+
+There is no telemetry, no account and no keys of its own. It runs the official `claude` and `codex` CLIs under your own login, one turn per message, as a terminal would.
+
+### Who can reach it
+
+- **This computer.** The page logs in by a token kept in a file only you can read. `dakort setup` opens the page already logged in.
+- **Your other devices, over Tailscale.** Tailscale is a private network between your own devices. Only devices signed in to your Tailscale account can see the computer at all. Nothing is exposed to the internet, and there is no port forwarding or public address.
+- **Nobody else.** Other addresses are refused unless you turn them on with `dakort setup -expose`.
+
+### How other devices log in
+
+- **One-time QR code.** Open Other devices in the settings on the computer and scan the code with the phone. A code works once, for ten minutes.
+- **Password, if you want one.** Set it in the same panel, for a device without a camera. Five wrong passwords close the login for five minutes. To change it, open Other devices on any logged-in device. Devices already logged in stay logged in.
+
+### Encryption
+
+The connection between your devices is encrypted by Tailscale itself, and the page goes over plain HTTP inside it. For HTTPS on the tailnet, with the lock icon, `dakort setup -https` puts Dakort behind Tailscale Serve. That needs HTTPS certificates enabled in your Tailscale admin console.
+
+### On a home network without Tailscale
+
+`dakort setup -expose 192.168.1.20:3002`, with the computer's own address, makes the login page reachable from the network. Anyone on that network then gets the login page, and the password is all that stands between them and the computer. Tailscale is the better way.
+
+### What leaves the computer
+
+- **The update check.** Dakort asks GitHub's releases every six hours whether there is a new version.
+- **The CLI installers.** When you run `dakort setup` with no CLI installed, or press Update on a CLI, Dakort runs Anthropic's or OpenAI's own installer.
+- **No telemetry.** Dakort sends no analytics, crash reports or usage data anywhere.
+- **Nothing else from Dakort.** No telemetry, no analytics, no account.
+- **The agents themselves.** Claude Code and Codex talk to Anthropic and OpenAI as they do in a terminal. Dakort does not change that.
+
+### Updates
+
+When a newer release has been out for an hour, the service fetches it, checks it against the release's checksums, and restarts with it once nothing is running. To keep updates in your own hands, run `dakort setup -auto-update=false` once, then run `dakort update` when the page says a release is out.
+
+### What the agents can do
+
+Each session has its own permission mode. When an agent asks for permission, the request shows as a card with Allow and Deny, from the computer or the phone.
+
+### What stays on disk
+
+Dakort keeps a password and a token in its config folder and logs in its cache folder, each named `dakort` under the system's usual places. Your sessions belong to the CLIs and stay where they are.
+
+On Windows the binary is not code-signed yet, so SmartScreen warns the first time. The source is open under the MIT license.
+
+### FAQ
+
+#### Is Dakort exposed to the internet?
+
+No. It listens on the computer and its Tailscale addresses only. Other addresses are refused unless you turn them on.
+
+#### Does Dakort have telemetry?
+
+No. It sends no telemetry. Its own outward requests are the update check against GitHub's releases every six hours and, when you ask for one, the vendors' CLI installers.
+
+#### How does my phone log in?
+
+By scanning a one-time QR code from Other devices on the computer. A code works once, for ten minutes. A password is optional.
+
+#### Does Dakort send my code anywhere?
+
+Dakort itself sends nothing but the update check. The agents it runs, Claude Code and Codex, talk to Anthropic and OpenAI as they do in a terminal.
+
+#### Does it use my Claude subscription?
+
+Yes. It runs the official claude CLI you installed, under your login, one turn per message, as a terminal would.
+
+#### Can I turn off automatic updates?
+
+Yes. Run `dakort setup -auto-update=false` once, then `dakort update` when you want a new release.
+
+
+### Install
+
+```sh
+## macOS
+brew install dakort-app/tap/dakort && dakort setup
+
+## Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+## Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup
+```
+
+`dakort setup` starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the [install page](https://dakort-app.github.io/install/). Source, releases and issues are on [GitHub](https://github.com/dakort-app/dakort).
+
+---
+
+## Install Dakort on macOS, Windows or Linux | Dakort
+
+URL: https://dakort-app.github.io/install/
+
+## Install Dakort
+
+On macOS, run `brew install dakort-app/tap/dakort` and then `dakort setup`. On Windows use Scoop, and on Linux install the .deb, .rpm or .tar.gz from the release page, then run `dakort setup`.
+
+Setup installs Dakort as a service that starts when you log in, finds the Claude Code and Codex CLIs, and opens the page in your browser, logged in. There is nothing to choose.
+
+### Before you start
+
+You need Claude Code or Codex, or both, installed and signed in. They are the agents, and Dakort is the page around them, with no keys or accounts of its own. If you already use one of them in a terminal, there is nothing more to do: your sessions are already Dakort projects. How to install each agent is on [Claude Code and Codex together](https://dakort-app.github.io/claude-code-and-codex-together/).
+
+### macOS
+
+With [Homebrew](https://brew.sh). If you do not have it, this line from brew.sh installs it first, in Terminal:
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Then:
+
+```sh
+brew install dakort-app/tap/dakort
+dakort setup
+```
+
+### Windows
+
+With [Scoop](https://scoop.sh). If you do not have it, these two lines from scoop.sh install it first, in PowerShell, with no administrator rights:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+```
+
+Then:
+
+```powershell
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort
+dakort setup
+```
+
+Or unzip the Windows archive from the [release page](https://github.com/dakort-app/dakort/releases) anywhere and run `dakort setup` from there. SmartScreen warns the first time, because the binary is not code-signed yet.
+
+### Linux
+
+From the [release page](https://github.com/dakort-app/dakort/releases): a `.deb` for Debian and Ubuntu, an `.rpm` for Fedora and friends, a `.tar.gz` for the rest. amd64 and arm64.
+
+```sh
+sudo apt install ./dakort_*_linux_amd64.deb
+dakort setup
+```
+
+### What setup does
+
+1. Installs Dakort as a service that starts when you log in.
+2. Finds the Claude Code and Codex CLIs.
+3. Opens the page in your browser, logged in.
+
+If you install an agent after Dakort, run `dakort setup` again so it finds it. On Windows, `dakort setup -at-boot` runs Dakort before anyone logs in, for a machine nobody signs in to. Codex's shell commands do not work there, because its sandbox needs a signed-in desktop.
+
+### Your phone and other devices
+
+Install Tailscale on the computer and the phone, open Other devices in Dakort's settings, and scan the QR code. The full steps are on [Claude Code on your phone](https://dakort-app.github.io/claude-code-on-your-phone/).
+
+### Updating
+
+Dakort updates itself. When a newer release has been out for an hour, the service fetches it, checks it against the release's checksums, and restarts with it once nothing is running. The version you are on is at the foot of the Open project sheet.
+
+To keep that in your own hands, run `dakort setup -auto-update=false` once. Then, when the page says a release is out:
+
+```sh
+dakort update
+```
+
+After an update through brew or scoop, run `dakort setup` again instead, so the service takes the new copy.
+
+### Uninstall
+
+Two steps. First remove the service:
+
+```sh
+dakort setup -uninstall
+```
+
+Then remove the program the way it came: `brew uninstall --cask dakort`, `scoop uninstall dakort`, or delete the binary on Linux.
+
+Your Claude Code and Codex sessions are not touched, because they belong to the CLIs. What stays behind is Dakort's own small folders, the password and token in the config folder and the logs in the cache folder, named `dakort` under the system's usual places: `%APPDATA%` and `%LOCALAPPDATA%` on Windows, `~/Library/Application Support` and `~/Library/Caches` on macOS, `~/.config` and `~/.cache` on Linux. Delete them by hand if you want nothing left.
+
+### Build from source
+
+Go 1.27 and Node 22.
+
+```sh
+cd web && npm ci && npm run build && cd ..
+go build ./cmd/dakort
+```
+
+### FAQ
+
+#### What do I need before installing Dakort?
+
+Claude Code or Codex, installed and signed in. Claude Code needs a Claude Pro, Max, Team or Enterprise plan or an API key. Codex needs a ChatGPT Plus, Pro, Business, Edu or Enterprise plan or an API key.
+
+#### Does setup ask me to choose anything?
+
+No. It installs the service, finds the CLIs and opens the page logged in.
+
+#### The page asks me to log in. Why?
+
+The browser lost its cookie, after a cleared history or in a new browser. On the computer, run dakort setup again, and it opens the page logged in.
+
+#### How do I uninstall Dakort?
+
+Run dakort setup -uninstall, then remove the program with brew, scoop, or by deleting the binary. Your sessions are not touched.
+
+
+### Get Dakort
+
+Releases, source and issues are on [GitHub](https://github.com/dakort-app/dakort). Questions and ideas go to [Discussions](https://github.com/dakort-app/dakort/discussions).
+
+---
+
+## Dakort vs T3 Code, Verre, CloudCLI and Claude Desktop | Dakort
+
+URL: https://dakort-app.github.io/compare/
+
+## How Dakort compares
+
+Dakort is a single 6 MB Go binary that shows your own Claude Code and Codex sessions in the browser you already have open, live in both directions with the terminal, with the files the agent changes beside the chat. Here is how it lines up against the other ways to run these agents.
+
+| | **Dakort** | T3 Code | Verre | CloudCLI | Claude Desktop, Codex app |
+|---|---|---|---|---|---|
+| What you install | One Go binary, 6 MB | Electron app, 226 MB (Mac) | Rust app, about 14 MB, on the system WebView | Node.js server | Electron apps, up to about 500 MB |
+| Where it runs | The browser you have open | Its own window | Its own window | A browser | Their own windows |
+| Terminal sessions | Live, both ways | Imported once | Listed from the CLIs | Read from history | Claude Desktop imports them after the terminal closes |
+| Files beside the agent | Code, PDF with SyncTeX, Word, Excel, CSV, images | Not listed | Diffs | Not listed | Not listed |
+| Phone | Same page over Tailscale, QR login | Native iOS and Android apps | Pairs over Tailscale or LAN | Responsive web page | Through Anthropic's or OpenAI's relay |
+| Account | None | Needed for its relay | None found | None to self-host | Your Claude or ChatGPT account |
+| Agents | Claude Code, Codex | 11+ | 22, plus any ACP agent | Claude Code, Codex, Cursor, OpenCode | One vendor each |
+| License | MIT | MIT | MIT | AGPL-3.0 | Closed |
+
+Where they win: T3 Code has native phone apps with push notifications, Verre and T3 Code run many more agents, and the vendors' apps come with your plan. "Not listed" means we did not find it in their docs. Checked December 2026, corrections welcome.
+
+### FAQ
+
+#### Which one should I pick?
+
+Pick Dakort if you want your terminal sessions and the files they touch in a browser tab, with no account and nothing else to install. Pick T3 Code if you want native phone apps with push notifications, or Verre if you run many different agents.
+
+#### Why is Dakort so small?
+
+It is written in Go, so the server and the web page ship as one static binary with two dependencies. There is no Electron and no Node.

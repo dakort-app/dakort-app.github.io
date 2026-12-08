@@ -1,0 +1,25 @@
+# Dakort
+
+> Dakort is an open-source web UI for Claude Code and Codex. Each project is a browser tab, and the files the agent changes open beside the chat.
+
+Dakort is a small server on your own computer and a page in your browser. It runs the official `claude` and `codex` CLIs for each turn under the user's own login and plan, has no account or keys of its own, listens on localhost and the user's Tailscale addresses only, and its only outbound request is an update check against GitHub's releases. MIT license. macOS, Windows and Linux.
+
+## Docs
+
+- [What is Dakort?](https://dakort-app.github.io/): Dakort is an open-source web UI for Claude Code and Codex. Each project is a browser tab, and the files the agent changes open beside the chat.
+- [What is the best GUI for Claude Code?](https://dakort-app.github.io/claude-code-gui/): Dakort is a web UI for Claude Code that runs on your computer. Projects are browser tabs, sessions are tabs inside them, and files open beside the chat.
+- [How do I use Claude Code from my phone?](https://dakort-app.github.io/claude-code-on-your-phone/): Run Dakort on your computer and open the same page on your phone over Tailscale. Scan a one-time QR code and the phone is logged in.
+- [Can I use Claude Code and Codex in one app?](https://dakort-app.github.io/claude-code-and-codex-together/): Dakort puts Claude Code and Codex sessions side by side in one page, grouped by project, with the files beside them. It runs each agent's own CLI.
+- [How do I manage multiple Claude Code sessions across projects?](https://dakort-app.github.io/multiple-claude-code-sessions/): Dakort groups every Claude Code and Codex session by project. Projects are browser tabs, and the tab icon changes when an agent finishes.
+- [Is there a Claude Desktop alternative that shows my terminal sessions?](https://dakort-app.github.io/claude-desktop-alternative/): Dakort shows every Claude Code and Codex session on disk, terminal ones included, grouped by project, with files beside them and a phone page.
+- [What is an alternative to CloudCLI (Claude Code UI)?](https://dakort-app.github.io/cloudcli-alternative/): Dakort and CloudCLI are both open-source web UIs for coding agents. Here is what each does well and where Dakort differs.
+- [What is an alternative to opcode (formerly Claudia)?](https://dakort-app.github.io/opcode-alternative/): opcode is a desktop app for Claude Code with custom agents and checkpoints. Dakort is a browser page for Claude Code and Codex that also runs on a phone.
+- [How do I use Claude Code with LaTeX and see the PDF?](https://dakort-app.github.io/claude-code-latex/): In Dakort the PDF opens beside the Claude Code chat and re-renders each time it is recompiled, with SyncTeX both ways between the PDF and the source.
+- [Is Dakort safe to run, and what can reach it?](https://dakort-app.github.io/security/): Dakort listens on localhost and your tailnet only. Other devices log in by one-time QR code or password. No telemetry. It calls out only for updates.
+- [How do I install Dakort?](https://dakort-app.github.io/install/): Install Dakort with Homebrew on macOS, Scoop on Windows, or a .deb, .rpm or .tar.gz on Linux, then run dakort setup. How to update and uninstall.
+- [How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?](https://dakort-app.github.io/compare/): How Dakort compares with T3 Code, Verre, CloudCLI, Claude Desktop and the Codex app on size, sessions, files, phone, account, agents and license.
+
+## Optional
+
+- [Source code and releases](https://github.com/dakort-app/dakort): the GitHub repository, README and release page
+- [Full text of every page](https://dakort-app.github.io/llms-full.txt): all pages above in one Markdown file

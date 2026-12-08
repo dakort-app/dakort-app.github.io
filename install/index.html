@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Dakort on macOS, Windows or Linux | Dakort</title>
+<meta name="description" content="Install Dakort with Homebrew on macOS, Scoop on Windows, or a .deb, .rpm or .tar.gz on Linux, then run dakort setup. How to update and uninstall.">
+<link rel="canonical" href="https://dakort-app.github.io/install/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14170e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dakort">
+<meta property="og:title" content="Install Dakort on macOS, Windows or Linux | Dakort">
+<meta property="og:description" content="Install Dakort with Homebrew on macOS, Scoop on Windows, or a .deb, .rpm or .tar.gz on Linux, then run dakort setup. How to update and uninstall.">
+<meta property="og:url" content="https://dakort-app.github.io/install/">
+<meta property="og:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dakort: Claude Code and Codex projects as browser tabs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install Dakort on macOS, Windows or Linux | Dakort">
+<meta name="twitter:description" content="Install Dakort with Homebrew on macOS, Scoop on Windows, or a .deb, .rpm or .tar.gz on Linux, then run dakort setup. How to update and uninstall.">
+<meta name="twitter:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Install Dakort on macOS, Windows or Linux | Dakort",
+   "description": "Install Dakort with Homebrew on macOS, Scoop on Windows, or a .deb, .rpm or .tar.gz on Linux, then run dakort setup. How to update and uninstall.",
+   "url": "https://dakort-app.github.io/install/",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Dakort",
+    "url": "https://dakort-app.github.io/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What do I need before installing Dakort?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code or Codex, installed and signed in. Claude Code needs a Claude Pro, Max, Team or Enterprise plan or an API key. Codex needs a ChatGPT Plus, Pro, Business, Edu or Enterprise plan or an API key."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does setup ask me to choose anything?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It installs the service, finds the CLIs and opens the page logged in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "The page asks me to log in. Why?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The browser lost its cookie, after a cleared history or in a new browser. On the computer, run dakort setup again, and it opens the page logged in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I uninstall Dakort?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Run dakort setup -uninstall, then remove the program with brew, scoop, or by deleting the binary. Your sessions are not touched. <section class=\"install\" aria-labelledby=\"get-dakort\">"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/" aria-label="Dakort home">
+    <picture>
+      <source srcset="/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src="/assets/logo-dark.png" alt="Dakort" width="125" height="36">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="/install/">Install</a>
+    <a href="/compare/">Compare</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<p class="crumb"><a href="/">Dakort</a> <span aria-hidden="true">/</span> Install</p>
+<article>
+<h1 id="install-dakort">Install Dakort</h1>
+<p class="lede">On macOS, run <code>brew install dakort-app/tap/dakort</code> and then <code>dakort setup</code>. On Windows use Scoop, and on Linux install the .deb, .rpm or .tar.gz from the release page, then run <code>dakort setup</code>.</p>
+<p>Setup installs Dakort as a service that starts when you log in, finds the Claude Code and Codex CLIs, and opens the page in your browser, logged in. There is nothing to choose.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>You need Claude Code or Codex, or both, installed and signed in. They are the agents, and Dakort is the page around them, with no keys or accounts of its own. If you already use one of them in a terminal, there is nothing more to do: your sessions are already Dakort projects. How to install each agent is on <a href="/claude-code-and-codex-together/">Claude Code and Codex together</a>.</p>
+<h2 id="macos">macOS</h2>
+<p>With <a href="https://brew.sh" rel="noopener">Homebrew</a>. If you do not have it, this line from brew.sh installs it first, in Terminal:</p>
+<div class="code"><span class="lang">sh</span><pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre></div>
+<p>Then:</p>
+<div class="code"><span class="lang">sh</span><pre><code>brew install dakort-app/tap/dakort
+dakort setup</code></pre></div>
+<h2 id="windows">Windows</h2>
+<p>With <a href="https://scoop.sh" rel="noopener">Scoop</a>. If you do not have it, these two lines from scoop.sh install it first, in PowerShell, with no administrator rights:</p>
+<div class="code"><span class="lang">powershell</span><pre><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression</code></pre></div>
+<p>Then:</p>
+<div class="code"><span class="lang">powershell</span><pre><code>scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort
+dakort setup</code></pre></div>
+<p>Or unzip the Windows archive from the <a href="https://github.com/dakort-app/dakort/releases" rel="noopener">release page</a> anywhere and run <code>dakort setup</code> from there. SmartScreen warns the first time, because the binary is not code-signed yet.</p>
+<h2 id="linux">Linux</h2>
+<p>From the <a href="https://github.com/dakort-app/dakort/releases" rel="noopener">release page</a>: a <code>.deb</code> for Debian and Ubuntu, an <code>.rpm</code> for Fedora and friends, a <code>.tar.gz</code> for the rest. amd64 and arm64.</p>
+<div class="code"><span class="lang">sh</span><pre><code>sudo apt install ./dakort_*_linux_amd64.deb
+dakort setup</code></pre></div>
+<h2 id="what-setup-does">What setup does</h2>
+<ol><li>Installs Dakort as a service that starts when you log in.</li><li>Finds the Claude Code and Codex CLIs.</li><li>Opens the page in your browser, logged in.</li></ol>
+<p>If you install an agent after Dakort, run <code>dakort setup</code> again so it finds it. On Windows, <code>dakort setup -at-boot</code> runs Dakort before anyone logs in, for a machine nobody signs in to. Codex's shell commands do not work there, because its sandbox needs a signed-in desktop.</p>
+<h2 id="your-phone-and-other-devices">Your phone and other devices</h2>
+<p>Install Tailscale on the computer and the phone, open Other devices in Dakort's settings, and scan the QR code. The full steps are on <a href="/claude-code-on-your-phone/">Claude Code on your phone</a>.</p>
+<h2 id="updating">Updating</h2>
+<p>Dakort updates itself. When a newer release has been out for an hour, the service fetches it, checks it against the release's checksums, and restarts with it once nothing is running. The version you are on is at the foot of the Open project sheet.</p>
+<p>To keep that in your own hands, run <code>dakort setup -auto-update=false</code> once. Then, when the page says a release is out:</p>
+<div class="code"><span class="lang">sh</span><pre><code>dakort update</code></pre></div>
+<p>After an update through brew or scoop, run <code>dakort setup</code> again instead, so the service takes the new copy.</p>
+<h2 id="uninstall">Uninstall</h2>
+<p>Two steps. First remove the service:</p>
+<div class="code"><span class="lang">sh</span><pre><code>dakort setup -uninstall</code></pre></div>
+<p>Then remove the program the way it came: <code>brew uninstall --cask dakort</code>, <code>scoop uninstall dakort</code>, or delete the binary on Linux.</p>
+<p>Your Claude Code and Codex sessions are not touched, because they belong to the CLIs. What stays behind is Dakort's own small folders, the password and token in the config folder and the logs in the cache folder, named <code>dakort</code> under the system's usual places: <code>%APPDATA%</code> and <code>%LOCALAPPDATA%</code> on Windows, <code>~/Library/Application Support</code> and <code>~/Library/Caches</code> on macOS, <code>~/.config</code> and <code>~/.cache</code> on Linux. Delete them by hand if you want nothing left.</p>
+<h2 id="build-from-source">Build from source</h2>
+<p>Go 1.27 and Node 22.</p>
+<div class="code"><span class="lang">sh</span><pre><code>cd web &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; cd ..
+go build ./cmd/dakort</code></pre></div>
+<h2 id="faq">FAQ</h2>
+<h3 id="what-do-i-need-before-installing-dakort">What do I need before installing Dakort?</h3>
+<p>Claude Code or Codex, installed and signed in. Claude Code needs a Claude Pro, Max, Team or Enterprise plan or an API key. Codex needs a ChatGPT Plus, Pro, Business, Edu or Enterprise plan or an API key.</p>
+<h3 id="does-setup-ask-me-to-choose-anything">Does setup ask me to choose anything?</h3>
+<p>No. It installs the service, finds the CLIs and opens the page logged in.</p>
+<h3 id="the-page-asks-me-to-log-in-why">The page asks me to log in. Why?</h3>
+<p>The browser lost its cookie, after a cleared history or in a new browser. On the computer, run dakort setup again, and it opens the page logged in.</p>
+<h3 id="how-do-i-uninstall-dakort">How do I uninstall Dakort?</h3>
+<p>Run dakort setup -uninstall, then remove the program with brew, scoop, or by deleting the binary. Your sessions are not touched.</p>
+<section class="install" aria-labelledby="get-dakort">
+<h2 id="get-dakort">Get Dakort</h2>
+<p>Releases, source and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>. Questions and ideas go to <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a>.</p>
+</section>
+</article>
+</main>
+<footer class="site">
+  <nav aria-label="All pages">
+    <p class="label">Questions this site answers</p>
+    <ul>
+      <li><a href="/claude-code-gui/">What is the best GUI for Claude Code?</a></li>
+      <li><a href="/claude-code-on-your-phone/">How do I use Claude Code from my phone?</a></li>
+      <li><a href="/claude-code-and-codex-together/">Can I use Claude Code and Codex in one app?</a></li>
+      <li><a href="/multiple-claude-code-sessions/">How do I manage multiple Claude Code sessions across projects?</a></li>
+      <li><a href="/claude-desktop-alternative/">Is there a Claude Desktop alternative that shows my terminal sessions?</a></li>
+      <li><a href="/cloudcli-alternative/">What is an alternative to CloudCLI (Claude Code UI)?</a></li>
+      <li><a href="/opcode-alternative/">What is an alternative to opcode (formerly Claudia)?</a></li>
+      <li><a href="/claude-code-latex/">How do I use Claude Code with LaTeX and see the PDF?</a></li>
+      <li><a href="/security/">Is Dakort safe to run, and what can reach it?</a></li>
+      <li><a href="/install/" aria-current="page">How do I install Dakort?</a></li>
+      <li><a href="/compare/">How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?</a></li>
+    </ul>
+  </nav>
+  <p>Dakort is an independent, open-source project under the MIT license. It is not affiliated with Anthropic or OpenAI. Claude Code and Codex are their trademarks.</p>
+  <p><a href="https://github.com/dakort-app/dakort" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a> &middot; <a href="https://github.com/dakort-app/dakort/issues" rel="noopener">Issues</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

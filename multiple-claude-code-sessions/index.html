@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage multiple Claude Code sessions across projects | Dakort</title>
+<meta name="description" content="Dakort groups every Claude Code and Codex session by project. Projects are browser tabs, and the tab icon changes when an agent finishes.">
+<link rel="canonical" href="https://dakort-app.github.io/multiple-claude-code-sessions/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14170e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dakort">
+<meta property="og:title" content="Manage multiple Claude Code sessions across projects | Dakort">
+<meta property="og:description" content="Dakort groups every Claude Code and Codex session by project. Projects are browser tabs, and the tab icon changes when an agent finishes.">
+<meta property="og:url" content="https://dakort-app.github.io/multiple-claude-code-sessions/">
+<meta property="og:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dakort: Claude Code and Codex projects as browser tabs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manage multiple Claude Code sessions across projects | Dakort">
+<meta name="twitter:description" content="Dakort groups every Claude Code and Codex session by project. Projects are browser tabs, and the tab icon changes when an agent finishes.">
+<meta name="twitter:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Manage multiple Claude Code sessions across projects | Dakort",
+   "description": "Dakort groups every Claude Code and Codex session by project. Projects are browser tabs, and the tab icon changes when an agent finishes.",
+   "url": "https://dakort-app.github.io/multiple-claude-code-sessions/",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Dakort",
+    "url": "https://dakort-app.github.io/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I know which Claude Code session finished?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The browser tab's icon for that project changes when one of its agents is done. Inside the project, the session tab shows it too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do sessions I started in the terminal show up?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Dakort reads and watches the CLIs' session files, so terminal sessions show live, marked as open elsewhere."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do idle sessions keep processes running?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Dakort runs the CLI for one turn per message, and the CLI runs only while that turn runs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens when I delete a session?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It goes to a trash with undo. <section class=\"install\" aria-labelledby=\"install\">"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/" aria-label="Dakort home">
+    <picture>
+      <source srcset="/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src="/assets/logo-dark.png" alt="Dakort" width="125" height="36">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="/install/">Install</a>
+    <a href="/compare/">Compare</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<p class="crumb"><a href="/">Dakort</a> <span aria-hidden="true">/</span> Multiple sessions</p>
+<article>
+<h1 id="many-claude-code-sessions-many-projects">Many Claude Code sessions, many projects</h1>
+<p class="lede">Dakort groups every Claude Code and Codex session on your computer by project: each project is a browser tab, and its sessions are tabs inside it. When an agent finishes, that project's browser tab icon changes, so the tab strip tells you which session finished and which project wants you.</p>
+<p>Sessions you started in a terminal show up too, because Dakort reads the session files the CLIs already keep.</p>
+<h2 id="the-problem-it-solves">The problem it solves</h2>
+<p>Try four projects at once, each with three or four Claude Code sessions. In the terminal that is a dozen windows, and nothing tells you which one just finished. In VS Code it is four heavy windows with the agent in a side panel.</p>
+<p>Claude Code and Codex already store your work by project. Dakort follows the same shape, so a project in Dakort is the same thing as a project in the CLI.</p>
+<h2 id="how-you-see-which-session-finished">How you see which session finished</h2>
+<p>A project whose agent is working, or has finished since you looked, shows it in three places:</p>
+<ul><li>its row in the project list</li><li>its session tab inside the project</li><li>the browser tab's icon, so you can see it from any other tab or window</li></ul>
+<h2 id="working-with-many-sessions">Working with many sessions</h2>
+<ul><li><strong>Terminal sessions, live.</strong> A session you drive in the terminal shows live in Dakort, marked as open elsewhere so you do not write to it twice. A session started in Dakort can be resumed in the terminal.</li><li><strong>No idle processes.</strong> The CLIs run only while a turn runs. A session waiting for you is a file on disk, not a running program.</li><li><strong>Cost per session.</strong> Each session shows how full its context is and how long its prompt cache stays warm, which is what decides what the next message costs. A big session left idle is compacted before the cache goes cold, so coming back after a break is cheap. On by default, off per session.</li><li><strong>Settings per session.</strong> Model, effort and permission mode are set per session.</li><li><strong>Trash with undo.</strong> Deleted sessions go to a trash, and you can bring them back.</li><li><strong>Both agents.</strong> Claude Code and Codex sessions sit side by side in the same project.</li></ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="how-do-i-know-which-claude-code-session-finished">How do I know which Claude Code session finished?</h3>
+<p>The browser tab's icon for that project changes when one of its agents is done. Inside the project, the session tab shows it too.</p>
+<h3 id="do-sessions-i-started-in-the-terminal-show-up">Do sessions I started in the terminal show up?</h3>
+<p>Yes. Dakort reads and watches the CLIs' session files, so terminal sessions show live, marked as open elsewhere.</p>
+<h3 id="do-idle-sessions-keep-processes-running">Do idle sessions keep processes running?</h3>
+<p>No. Dakort runs the CLI for one turn per message, and the CLI runs only while that turn runs.</p>
+<h3 id="what-happens-when-i-delete-a-session">What happens when I delete a session?</h3>
+<p>It goes to a trash with undo.</p>
+<section class="install" aria-labelledby="install">
+<h2 id="install">Install</h2>
+<div class="code"><span class="lang">sh</span><pre><code># macOS
+brew install dakort-app/tap/dakort &amp;&amp; dakort setup
+
+# Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+# Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup</code></pre></div>
+<p><code>dakort setup</code> starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the <a href="/install/">install page</a>. Source, releases and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>.</p>
+</section>
+</article>
+</main>
+<footer class="site">
+  <nav aria-label="All pages">
+    <p class="label">Questions this site answers</p>
+    <ul>
+      <li><a href="/claude-code-gui/">What is the best GUI for Claude Code?</a></li>
+      <li><a href="/claude-code-on-your-phone/">How do I use Claude Code from my phone?</a></li>
+      <li><a href="/claude-code-and-codex-together/">Can I use Claude Code and Codex in one app?</a></li>
+      <li><a href="/multiple-claude-code-sessions/" aria-current="page">How do I manage multiple Claude Code sessions across projects?</a></li>
+      <li><a href="/claude-desktop-alternative/">Is there a Claude Desktop alternative that shows my terminal sessions?</a></li>
+      <li><a href="/cloudcli-alternative/">What is an alternative to CloudCLI (Claude Code UI)?</a></li>
+      <li><a href="/opcode-alternative/">What is an alternative to opcode (formerly Claudia)?</a></li>
+      <li><a href="/claude-code-latex/">How do I use Claude Code with LaTeX and see the PDF?</a></li>
+      <li><a href="/security/">Is Dakort safe to run, and what can reach it?</a></li>
+      <li><a href="/install/">How do I install Dakort?</a></li>
+      <li><a href="/compare/">How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?</a></li>
+    </ul>
+  </nav>
+  <p>Dakort is an independent, open-source project under the MIT license. It is not affiliated with Anthropic or OpenAI. Claude Code and Codex are their trademarks.</p>
+  <p><a href="https://github.com/dakort-app/dakort" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a> &middot; <a href="https://github.com/dakort-app/dakort/issues" rel="noopener">Issues</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

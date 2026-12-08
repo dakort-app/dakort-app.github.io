@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudCLI (Claude Code UI) alternative | Dakort</title>
+<meta name="description" content="Dakort and CloudCLI are both open-source web UIs for coding agents. Here is what each does well and where Dakort differs.">
+<link rel="canonical" href="https://dakort-app.github.io/cloudcli-alternative/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14170e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dakort">
+<meta property="og:title" content="CloudCLI (Claude Code UI) alternative | Dakort">
+<meta property="og:description" content="Dakort and CloudCLI are both open-source web UIs for coding agents. Here is what each does well and where Dakort differs.">
+<meta property="og:url" content="https://dakort-app.github.io/cloudcli-alternative/">
+<meta property="og:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dakort: Claude Code and Codex projects as browser tabs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CloudCLI (Claude Code UI) alternative | Dakort">
+<meta name="twitter:description" content="Dakort and CloudCLI are both open-source web UIs for coding agents. Here is what each does well and where Dakort differs.">
+<meta name="twitter:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "CloudCLI (Claude Code UI) alternative | Dakort",
+   "description": "Dakort and CloudCLI are both open-source web UIs for coding agents. Here is what each does well and where Dakort differs.",
+   "url": "https://dakort-app.github.io/cloudcli-alternative/",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Dakort",
+    "url": "https://dakort-app.github.io/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Dakort a hosted service like CloudCLI Cloud?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Dakort runs only on your own computer and has no account. Your phone reaches it over Tailscale."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Dakort support Cursor CLI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Dakort supports Claude Code and Codex."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do both use my own Claude subscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. CloudCLI's README says it uses your own AI subscriptions. Dakort runs the official claude and codex CLIs under your own login."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What license is each under?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dakort is MIT. CloudCLI is AGPL-3.0. <section class=\"install\" aria-labelledby=\"install\">"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/" aria-label="Dakort home">
+    <picture>
+      <source srcset="/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src="/assets/logo-dark.png" alt="Dakort" width="125" height="36">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="/install/">Install</a>
+    <a href="/compare/">Compare</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<p class="crumb"><a href="/">Dakort</a> <span aria-hidden="true">/</span> CloudCLI alternative</p>
+<article>
+<h1 id="an-alternative-to-cloudcli-claude-code-ui">An alternative to CloudCLI (Claude Code UI)</h1>
+<p class="lede">Dakort is an open-source alternative to CloudCLI (siteboon/claudecodeui) for people who want each project as a browser tab, with the files the agent changes open beside the chat. Both are open-source web UIs that can run agents on your own computer, use your own subscriptions and work on a phone, so the choice comes down to shape and extras.</p>
+<p>CloudCLI is a capable, popular project with things Dakort does not have. This page sets the two side by side, from each project's own README, so you can pick.</p>
+<h2 id="what-cloudcli-does-well">What CloudCLI does well</h2>
+<p>From the CloudCLI README:</p>
+<ul><li><strong>More agents.</strong> Claude Code, Cursor CLI and Codex.</li><li><strong>A hosted option.</strong> CloudCLI Cloud runs the agents in the cloud, so your machine does not have to stay on. It is paid, starting at 7 euros a month. The self-hosted version is free.</li><li><strong>Git you can act on.</strong> Stage and commit changes, and switch branches, from the UI.</li><li><strong>Plugins.</strong> A plugin system adds tabs, backend services and integrations, with a list of community plugins.</li><li><strong>MCP and settings.</strong> MCP servers and tool permissions changed in the UI are written to your Claude Code config.</li><li><strong>More around the agent.</strong> Browser sessions for web research and testing, a REST API, an experimental Docker sandbox mode with hypervisor-level isolation, and an optional desktop companion app.</li><li><strong>Quick to try.</strong> <code>npx @cloudcli-ai/cloudcli</code> with Node.js 22 or later.</li></ul>
+<h2 id="where-dakort-differs">Where Dakort differs</h2>
+<ul><li><strong>Projects as browser tabs.</strong> Each project is its own browser tab, with its sessions as tabs inside it. When an agent finishes, the browser tab's icon changes, so the tab strip tells you which project wants you.</li><li><strong>Files beside the agent, with real viewers.</strong> PDFs with search and SyncTeX both ways, Word documents as pages, Excel workbooks as sheets with their colours and formats, CSV as tables, images, SVG, video, audio and archives. A file the agent changes re-renders at once.</li><li><strong>One Go binary.</strong> The page is inside the binary. Install with Homebrew, Scoop, a .deb, .rpm or .tar.gz. No Node.js needed.</li><li><strong>Phone by QR code over Tailscale.</strong> Dakort listens on the computer and its Tailscale addresses only, and the phone logs in by scanning a one-time QR code.</li><li><strong>Terminal sessions, both ways.</strong> A session you drive in the terminal shows live, marked as open elsewhere, and a session started in Dakort can be resumed in the terminal.</li><li><strong>Context and cache.</strong> Each session shows how full its context is and how long its prompt cache stays warm, and big idle sessions are compacted before the cache goes cold.</li><li><strong>License.</strong> Dakort is MIT. CloudCLI is AGPL-3.0.</li></ul>
+<h2 id="side-by-side">Side by side</h2>
+<div class="table"><table><thead><tr><th></th><th>CloudCLI (self-hosted)</th><th>Dakort</th></tr></thead><tbody><tr><td>Agents</td><td>Claude Code, Cursor CLI, Codex</td><td>Claude Code, Codex</td></tr><tr><td>Layout</td><td>Project overview and chat in one app</td><td>Each project a browser tab, sessions as tabs inside</td></tr><tr><td>Files</td><td>File tree with syntax highlighting and live editing</td><td>Code editor plus viewers for PDF (SyncTeX), Word, Excel, CSV, media, archives</td></tr><tr><td>Git</td><td>View, stage, commit, switch branches</td><td>Changed files coloured, unpushed changes, diff against the remote</td></tr><tr><td>Phone</td><td>Any browser on your network at your IP and port</td><td>Over Tailscale, logged in by one-time QR code or password</td></tr><tr><td>Hosted option</td><td>CloudCLI Cloud, paid</td><td>None. It runs on your computer only</td></tr><tr><td>Extend it</td><td>Plugins, REST API</td><td>No plugin system</td></tr><tr><td>Install</td><td>npm or npx, Node.js 22+</td><td>Homebrew, Scoop, .deb, .rpm, .tar.gz</td></tr><tr><td>License</td><td>AGPL-3.0</td><td>MIT</td></tr></tbody></table></div>
+<p>CloudCLI facts are from its <a href="https://github.com/siteboon/claudecodeui" rel="noopener">README</a> as read on 30 November 2026.</p>
+<h2 id="which-to-pick">Which to pick</h2>
+<p>Pick CloudCLI if you want Cursor CLI support, a hosted environment that keeps running with your laptop closed, plugins, or git commits from the UI. Pick Dakort if you run many projects at once and want them as browser tabs, want the files the agent changes open beside the chat, or want a single binary with no Node.js.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-dakort-a-hosted-service-like-cloudcli-cloud">Is Dakort a hosted service like CloudCLI Cloud?</h3>
+<p>No. Dakort runs only on your own computer and has no account. Your phone reaches it over Tailscale.</p>
+<h3 id="does-dakort-support-cursor-cli">Does Dakort support Cursor CLI?</h3>
+<p>No. Dakort supports Claude Code and Codex.</p>
+<h3 id="do-both-use-my-own-claude-subscription">Do both use my own Claude subscription?</h3>
+<p>Yes. CloudCLI's README says it uses your own AI subscriptions. Dakort runs the official claude and codex CLIs under your own login.</p>
+<h3 id="what-license-is-each-under">What license is each under?</h3>
+<p>Dakort is MIT. CloudCLI is AGPL-3.0.</p>
+<section class="install" aria-labelledby="install">
+<h2 id="install">Install</h2>
+<div class="code"><span class="lang">sh</span><pre><code># macOS
+brew install dakort-app/tap/dakort &amp;&amp; dakort setup
+
+# Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+# Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup</code></pre></div>
+<p><code>dakort setup</code> starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the <a href="/install/">install page</a>. Source, releases and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>.</p>
+</section>
+</article>
+</main>
+<footer class="site">
+  <nav aria-label="All pages">
+    <p class="label">Questions this site answers</p>
+    <ul>
+      <li><a href="/claude-code-gui/">What is the best GUI for Claude Code?</a></li>
+      <li><a href="/claude-code-on-your-phone/">How do I use Claude Code from my phone?</a></li>
+      <li><a href="/claude-code-and-codex-together/">Can I use Claude Code and Codex in one app?</a></li>
+      <li><a href="/multiple-claude-code-sessions/">How do I manage multiple Claude Code sessions across projects?</a></li>
+      <li><a href="/claude-desktop-alternative/">Is there a Claude Desktop alternative that shows my terminal sessions?</a></li>
+      <li><a href="/cloudcli-alternative/" aria-current="page">What is an alternative to CloudCLI (Claude Code UI)?</a></li>
+      <li><a href="/opcode-alternative/">What is an alternative to opcode (formerly Claudia)?</a></li>
+      <li><a href="/claude-code-latex/">How do I use Claude Code with LaTeX and see the PDF?</a></li>
+      <li><a href="/security/">Is Dakort safe to run, and what can reach it?</a></li>
+      <li><a href="/install/">How do I install Dakort?</a></li>
+      <li><a href="/compare/">How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?</a></li>
+    </ul>
+  </nav>
+  <p>Dakort is an independent, open-source project under the MIT license. It is not affiliated with Anthropic or OpenAI. Claude Code and Codex are their trademarks.</p>
+  <p><a href="https://github.com/dakort-app/dakort" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a> &middot; <a href="https://github.com/dakort-app/dakort/issues" rel="noopener">Issues</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

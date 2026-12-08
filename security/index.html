@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Dakort safe? Network, login and telemetry | Dakort</title>
+<meta name="description" content="Dakort listens on localhost and your tailnet only. Other devices log in by one-time QR code or password. No telemetry. It calls out only for updates.">
+<link rel="canonical" href="https://dakort-app.github.io/security/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14170e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dakort">
+<meta property="og:title" content="Is Dakort safe? Network, login and telemetry | Dakort">
+<meta property="og:description" content="Dakort listens on localhost and your tailnet only. Other devices log in by one-time QR code or password. No telemetry. It calls out only for updates.">
+<meta property="og:url" content="https://dakort-app.github.io/security/">
+<meta property="og:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dakort: Claude Code and Codex projects as browser tabs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is Dakort safe? Network, login and telemetry | Dakort">
+<meta name="twitter:description" content="Dakort listens on localhost and your tailnet only. Other devices log in by one-time QR code or password. No telemetry. It calls out only for updates.">
+<meta name="twitter:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Is Dakort safe? Network, login and telemetry | Dakort",
+   "description": "Dakort listens on localhost and your tailnet only. Other devices log in by one-time QR code or password. No telemetry. It calls out only for updates.",
+   "url": "https://dakort-app.github.io/security/",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Dakort",
+    "url": "https://dakort-app.github.io/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Dakort exposed to the internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It listens on the computer and its Tailscale addresses only. Other addresses are refused unless you turn them on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Dakort have telemetry?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It sends no telemetry. Its own outward requests are the update check against GitHub's releases every six hours and, when you ask for one, the vendors' CLI installers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does my phone log in?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "By scanning a one-time QR code from Other devices on the computer. A code works once, for ten minutes. A password is optional."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Dakort send my code anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dakort itself sends nothing but the update check. The agents it runs, Claude Code and Codex, talk to Anthropic and OpenAI as they do in a terminal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it use my Claude subscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It runs the official claude CLI you installed, under your login, one turn per message, as a terminal would."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I turn off automatic updates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Run dakort setup -auto-update=false once, then dakort update when you want a new release. <section class=\"install\" aria-labelledby=\"install\">"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/" aria-label="Dakort home">
+    <picture>
+      <source srcset="/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src="/assets/logo-dark.png" alt="Dakort" width="125" height="36">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="/install/">Install</a>
+    <a href="/compare/">Compare</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<p class="crumb"><a href="/">Dakort</a> <span aria-hidden="true">/</span> Security</p>
+<article>
+<h1 id="security-what-can-reach-dakort">Security: what can reach Dakort</h1>
+<p class="lede">Dakort listens on your own computer and your Tailscale addresses only, and refuses other addresses unless you ask. Another device logs in by scanning a one-time QR code or with a password you set, and the only request Dakort makes to the internet is an update check against GitHub's releases every six hours.</p>
+<p>There is no telemetry, no account and no keys of its own. It runs the official <code>claude</code> and <code>codex</code> CLIs under your own login, one turn per message, as a terminal would.</p>
+<h2 id="who-can-reach-it">Who can reach it</h2>
+<ul><li><strong>This computer.</strong> The page logs in by a token kept in a file only you can read. <code>dakort setup</code> opens the page already logged in.</li><li><strong>Your other devices, over Tailscale.</strong> Tailscale is a private network between your own devices. Only devices signed in to your Tailscale account can see the computer at all. Nothing is exposed to the internet, and there is no port forwarding or public address.</li><li><strong>Nobody else.</strong> Other addresses are refused unless you turn them on with <code>dakort setup -expose</code>.</li></ul>
+<h2 id="how-other-devices-log-in">How other devices log in</h2>
+<ul><li><strong>One-time QR code.</strong> Open Other devices in the settings on the computer and scan the code with the phone. A code works once, for ten minutes.</li><li><strong>Password, if you want one.</strong> Set it in the same panel, for a device without a camera. Five wrong passwords close the login for five minutes. To change it, open Other devices on any logged-in device. Devices already logged in stay logged in.</li></ul>
+<h2 id="encryption">Encryption</h2>
+<p>The connection between your devices is encrypted by Tailscale itself, and the page goes over plain HTTP inside it. For HTTPS on the tailnet, with the lock icon, <code>dakort setup -https</code> puts Dakort behind Tailscale Serve. That needs HTTPS certificates enabled in your Tailscale admin console.</p>
+<h2 id="on-a-home-network-without-tailscale">On a home network without Tailscale</h2>
+<p><code>dakort setup -expose 192.168.1.20:3002</code>, with the computer's own address, makes the login page reachable from the network. Anyone on that network then gets the login page, and the password is all that stands between them and the computer. Tailscale is the better way.</p>
+<h2 id="what-leaves-the-computer">What leaves the computer</h2>
+<ul><li><strong>The update check.</strong> Dakort asks GitHub's releases every six hours whether there is a new version.</li><li><strong>The CLI installers.</strong> When you run <code>dakort setup</code> with no CLI installed, or press Update on a CLI, Dakort runs Anthropic's or OpenAI's own installer.</li><li><strong>No telemetry.</strong> Dakort sends no analytics, crash reports or usage data anywhere.</li><li><strong>Nothing else from Dakort.</strong> No telemetry, no analytics, no account.</li><li><strong>The agents themselves.</strong> Claude Code and Codex talk to Anthropic and OpenAI as they do in a terminal. Dakort does not change that.</li></ul>
+<h2 id="updates">Updates</h2>
+<p>When a newer release has been out for an hour, the service fetches it, checks it against the release's checksums, and restarts with it once nothing is running. To keep updates in your own hands, run <code>dakort setup -auto-update=false</code> once, then run <code>dakort update</code> when the page says a release is out.</p>
+<h2 id="what-the-agents-can-do">What the agents can do</h2>
+<p>Each session has its own permission mode. When an agent asks for permission, the request shows as a card with Allow and Deny, from the computer or the phone.</p>
+<h2 id="what-stays-on-disk">What stays on disk</h2>
+<p>Dakort keeps a password and a token in its config folder and logs in its cache folder, each named <code>dakort</code> under the system's usual places. Your sessions belong to the CLIs and stay where they are.</p>
+<p>On Windows the binary is not code-signed yet, so SmartScreen warns the first time. The source is open under the MIT license.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-dakort-exposed-to-the-internet">Is Dakort exposed to the internet?</h3>
+<p>No. It listens on the computer and its Tailscale addresses only. Other addresses are refused unless you turn them on.</p>
+<h3 id="does-dakort-have-telemetry">Does Dakort have telemetry?</h3>
+<p>No. It sends no telemetry. Its own outward requests are the update check against GitHub's releases every six hours and, when you ask for one, the vendors' CLI installers.</p>
+<h3 id="how-does-my-phone-log-in">How does my phone log in?</h3>
+<p>By scanning a one-time QR code from Other devices on the computer. A code works once, for ten minutes. A password is optional.</p>
+<h3 id="does-dakort-send-my-code-anywhere">Does Dakort send my code anywhere?</h3>
+<p>Dakort itself sends nothing but the update check. The agents it runs, Claude Code and Codex, talk to Anthropic and OpenAI as they do in a terminal.</p>
+<h3 id="does-it-use-my-claude-subscription">Does it use my Claude subscription?</h3>
+<p>Yes. It runs the official claude CLI you installed, under your login, one turn per message, as a terminal would.</p>
+<h3 id="can-i-turn-off-automatic-updates">Can I turn off automatic updates?</h3>
+<p>Yes. Run <code>dakort setup -auto-update=false</code> once, then <code>dakort update</code> when you want a new release.</p>
+<section class="install" aria-labelledby="install">
+<h2 id="install">Install</h2>
+<div class="code"><span class="lang">sh</span><pre><code># macOS
+brew install dakort-app/tap/dakort &amp;&amp; dakort setup
+
+# Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+# Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup</code></pre></div>
+<p><code>dakort setup</code> starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the <a href="/install/">install page</a>. Source, releases and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>.</p>
+</section>
+</article>
+</main>
+<footer class="site">
+  <nav aria-label="All pages">
+    <p class="label">Questions this site answers</p>
+    <ul>
+      <li><a href="/claude-code-gui/">What is the best GUI for Claude Code?</a></li>
+      <li><a href="/claude-code-on-your-phone/">How do I use Claude Code from my phone?</a></li>
+      <li><a href="/claude-code-and-codex-together/">Can I use Claude Code and Codex in one app?</a></li>
+      <li><a href="/multiple-claude-code-sessions/">How do I manage multiple Claude Code sessions across projects?</a></li>
+      <li><a href="/claude-desktop-alternative/">Is there a Claude Desktop alternative that shows my terminal sessions?</a></li>
+      <li><a href="/cloudcli-alternative/">What is an alternative to CloudCLI (Claude Code UI)?</a></li>
+      <li><a href="/opcode-alternative/">What is an alternative to opcode (formerly Claudia)?</a></li>
+      <li><a href="/claude-code-latex/">How do I use Claude Code with LaTeX and see the PDF?</a></li>
+      <li><a href="/security/" aria-current="page">Is Dakort safe to run, and what can reach it?</a></li>
+      <li><a href="/install/">How do I install Dakort?</a></li>
+      <li><a href="/compare/">How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?</a></li>
+    </ul>
+  </nav>
+  <p>Dakort is an independent, open-source project under the MIT license. It is not affiliated with Anthropic or OpenAI. Claude Code and Codex are their trademarks.</p>
+  <p><a href="https://github.com/dakort-app/dakort" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a> &middot; <a href="https://github.com/dakort-app/dakort/issues" rel="noopener">Issues</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

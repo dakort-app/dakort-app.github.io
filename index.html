@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakort: Claude Code and Codex in your browser, in one Go binary</title>
+<meta name="description" content="Dakort is an open-source web UI for Claude Code and Codex. Each project is a browser tab, and the files the agent changes open beside the chat.">
+<link rel="canonical" href="https://dakort-app.github.io/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14170e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dakort">
+<meta property="og:title" content="Dakort: Claude Code and Codex in your browser, in one Go binary">
+<meta property="og:description" content="Dakort is an open-source web UI for Claude Code and Codex. Each project is a browser tab, and the files the agent changes open beside the chat.">
+<meta property="og:url" content="https://dakort-app.github.io/">
+<meta property="og:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dakort: Claude Code and Codex projects as browser tabs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dakort: Claude Code and Codex in your browser, in one Go binary">
+<meta name="twitter:description" content="Dakort is an open-source web UI for Claude Code and Codex. Each project is a browser tab, and the files the agent changes open beside the chat.">
+<meta name="twitter:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Dakort",
+   "description": "Dakort is an open-source web UI for Claude Code and Codex. Each project is a browser tab, and the files the agent changes open beside the chat.",
+   "url": "https://dakort-app.github.io/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "macOS, Windows, Linux",
+   "license": "https://opensource.org/licenses/MIT",
+   "sameAs": [
+    "https://github.com/dakort-app/dakort"
+   ],
+   "image": "https://dakort-app.github.io/assets/social-preview.png"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Dakort free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Dakort is open source under the MIT license. It has no account or keys of its own. Claude Code needs a Claude Pro, Max, Team or Enterprise plan or an API key, and Codex needs a ChatGPT Plus, Pro, Business, Edu or Enterprise plan or an API key."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it change my Claude Code or Codex setup?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It reads the session files the CLIs keep and runs the CLIs for each turn, so the sessions are written by the CLIs, as in a terminal. Uninstalling removes the service and leaves your sessions where they were. If neither CLI is installed, dakort setup asks which one you want and runs that vendor's own installer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the computer have to stay on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The agents run on it, and Dakort is the page in front of them. The phone is a window, not a second computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which systems does it run on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "macOS, Windows and Linux. Homebrew on macOS, Scoop or a zip on Windows, and a .deb, .rpm or .tar.gz on Linux, for amd64 and arm64."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Dakort made by Anthropic or OpenAI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Dakort is an independent project. It is not affiliated with Anthropic or OpenAI."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/" aria-label="Dakort home">
+    <picture>
+      <source srcset="/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src="/assets/logo-dark.png" alt="Dakort" width="125" height="36">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="/install/">Install</a>
+    <a href="/compare/">Compare</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<div class="banner"><figure class=""><img src="/assets/banner.png" alt="Dakort: all your Claude Code and Codex projects in one light window" width="1600" height="375" decoding="async"></figure></div>
+<article>
+<h1 id="claude-code-and-codex-in-your-browser-in-one-6-mb-go-binary">Claude Code and Codex in your browser, in one 6 MB Go binary</h1>
+<p class="lede">Dakort is an open-source page around Claude Code and Codex that runs on your own computer and opens in your browser. Each project is a browser tab, its sessions are tabs inside it, and the files the agent is working on open beside the conversation.</p>
+<p>When an agent finishes, the browser tab's icon changes, so the tab strip alone tells you which project wants you. The same page opens on your phone over Tailscale.</p>
+<p><strong>No account. No telemetry. MIT.</strong></p>
+<figure class="wide"><img src="/assets/hero.png" alt="Dakort on a laptop, half light and half dark: a Claude Code session with the file it changed open beside it, and the same session on two phones" width="2125" height="1188" decoding="async"></figure>
+<section class="install" aria-labelledby="install">
+<h2 id="install">Install</h2>
+<div class="code"><span class="lang">sh</span><pre><code># macOS
+brew install dakort-app/tap/dakort &amp;&amp; dakort setup
+
+# Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+# Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup</code></pre></div>
+<p><code>dakort setup</code> starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the <a href="/install/">install page</a>. Source, releases and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>.</p>
+</section>
+<h2 id="how-it-works">How it works</h2>
+<p>Dakort is a small server on your computer and a page in your browser. The server reads the session files Claude Code and Codex already keep, and watches them, so a session you start in a terminal shows up in Dakort as it goes. Each message you send runs the CLI for one turn in the project's folder, <code>claude -p --resume</code> or Codex's app-server, and streams the result to the page.</p>
+<p>It is one Go binary with the page inside and two dependencies: a 6 MB download, ready in about half a second, about 60 MB of memory with 16 projects and 459 sessions open. No Electron, no Node, nothing else to install. The CLIs run only while a turn runs. Dakort has no account or keys of its own, so the agents use your own Claude or ChatGPT plan, or an API key.</p>
+<figure class=""><img src="/assets/dakort-tabs.gif" alt="Three projects open in browser tabs: a prompt in the site project, a switch to another tab, then the site tab&#x27;s icon turns green when Claude finishes" width="1368" height="888" loading="lazy" decoding="async"></figure>
+<h2 id="what-you-get">What you get</h2>
+<ul><li><strong>Projects as browser tabs.</strong> Each with its own session tabs and files. A project whose agent is working, or has finished since you looked, shows it in its row, its session tab and the browser's tab icon.</li><li><strong>Claude Code and Codex.</strong> Model, effort and permission mode per session. Permission requests are cards: Allow or Deny.</li><li><strong>Files beside the agent.</strong> Code, editable and saved with Ctrl+S. PDFs with search and SyncTeX both ways. Word documents as pages. Excel workbooks as sheets. CSV as tables. Images, SVG, video, audio. Archives as a tree. A file the agent changes re-renders at once.</li><li><strong>What changed, as git sees it.</strong> Changed files coloured in the explorer as VS Code does, and a Changes list of what is not pushed yet, with a diff against the remote.</li><li><strong>Terminals.</strong> A panel under the editor with as many shells as you like in the project's folder.</li><li><strong>An eye on cost.</strong> Each session shows how full its context is and how long its prompt cache stays warm.</li><li><strong>Alongside the terminal.</strong> A session you drive in the terminal shows live, and one started in Dakort can be resumed in the terminal.</li><li><strong>The same page on a phone.</strong> One pane, the explorer as a drawer, the same tabs. Light and dark themes.</li></ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-dakort-free">Is Dakort free?</h3>
+<p>Yes. Dakort is open source under the MIT license. It has no account or keys of its own. Claude Code needs a Claude Pro, Max, Team or Enterprise plan or an API key, and Codex needs a ChatGPT Plus, Pro, Business, Edu or Enterprise plan or an API key.</p>
+<h3 id="does-it-change-my-claude-code-or-codex-setup">Does it change my Claude Code or Codex setup?</h3>
+<p>No. It reads the session files the CLIs keep and runs the CLIs for each turn, so the sessions are written by the CLIs, as in a terminal. Uninstalling removes the service and leaves your sessions where they were. If neither CLI is installed, <code>dakort setup</code> asks which one you want and runs that vendor's own installer.</p>
+<h3 id="does-the-computer-have-to-stay-on">Does the computer have to stay on?</h3>
+<p>Yes. The agents run on it, and Dakort is the page in front of them. The phone is a window, not a second computer.</p>
+<h3 id="which-systems-does-it-run-on">Which systems does it run on?</h3>
+<p>macOS, Windows and Linux. Homebrew on macOS, Scoop or a zip on Windows, and a .deb, .rpm or .tar.gz on Linux, for amd64 and arm64.</p>
+<h3 id="is-dakort-made-by-anthropic-or-openai">Is Dakort made by Anthropic or OpenAI?</h3>
+<p>No. Dakort is an independent project. It is not affiliated with Anthropic or OpenAI.</p>
+</article>
+</main>
+<footer class="site">
+  <nav aria-label="All pages">
+    <p class="label">Questions this site answers</p>
+    <ul>
+      <li><a href="/claude-code-gui/">What is the best GUI for Claude Code?</a></li>
+      <li><a href="/claude-code-on-your-phone/">How do I use Claude Code from my phone?</a></li>
+      <li><a href="/claude-code-and-codex-together/">Can I use Claude Code and Codex in one app?</a></li>
+      <li><a href="/multiple-claude-code-sessions/">How do I manage multiple Claude Code sessions across projects?</a></li>
+      <li><a href="/claude-desktop-alternative/">Is there a Claude Desktop alternative that shows my terminal sessions?</a></li>
+      <li><a href="/cloudcli-alternative/">What is an alternative to CloudCLI (Claude Code UI)?</a></li>
+      <li><a href="/opcode-alternative/">What is an alternative to opcode (formerly Claudia)?</a></li>
+      <li><a href="/claude-code-latex/">How do I use Claude Code with LaTeX and see the PDF?</a></li>
+      <li><a href="/security/">Is Dakort safe to run, and what can reach it?</a></li>
+      <li><a href="/install/">How do I install Dakort?</a></li>
+      <li><a href="/compare/">How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?</a></li>
+    </ul>
+  </nav>
+  <p>Dakort is an independent, open-source project under the MIT license. It is not affiliated with Anthropic or OpenAI. Claude Code and Codex are their trademarks.</p>
+  <p><a href="https://github.com/dakort-app/dakort" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a> &middot; <a href="https://github.com/dakort-app/dakort/issues" rel="noopener">Issues</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

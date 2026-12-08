@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use Claude Code from your phone | Dakort</title>
+<meta name="description" content="Run Dakort on your computer and open the same page on your phone over Tailscale. Scan a one-time QR code and the phone is logged in.">
+<link rel="canonical" href="https://dakort-app.github.io/claude-code-on-your-phone/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14170e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dakort">
+<meta property="og:title" content="How to use Claude Code from your phone | Dakort">
+<meta property="og:description" content="Run Dakort on your computer and open the same page on your phone over Tailscale. Scan a one-time QR code and the phone is logged in.">
+<meta property="og:url" content="https://dakort-app.github.io/claude-code-on-your-phone/">
+<meta property="og:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dakort: Claude Code and Codex projects as browser tabs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to use Claude Code from your phone | Dakort">
+<meta name="twitter:description" content="Run Dakort on your computer and open the same page on your phone over Tailscale. Scan a one-time QR code and the phone is logged in.">
+<meta name="twitter:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "How to use Claude Code from your phone | Dakort",
+   "description": "Run Dakort on your computer and open the same page on your phone over Tailscale. Scan a one-time QR code and the phone is logged in.",
+   "url": "https://dakort-app.github.io/claude-code-on-your-phone/",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Dakort",
+    "url": "https://dakort-app.github.io/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Claude Code exposed to the internet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Dakort listens on the computer and its Tailscale addresses only. Only devices signed in to your Tailscale account can reach it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the computer have to stay on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The agents run on the computer, and the phone is a window onto them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a password on the phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Scanning the one-time QR code logs the phone in. A password is optional, for devices without a camera."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with Codex on the phone too?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The phone shows the same page as the computer, with Claude Code and Codex sessions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if the phone asks me to log in again?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The browser lost its cookie, after a cleared history or in a new browser. Scan a fresh code from Other devices on the computer, or log in with the password if you set one. <section class=\"install\" aria-labelledby=\"install\">"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/" aria-label="Dakort home">
+    <picture>
+      <source srcset="/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src="/assets/logo-dark.png" alt="Dakort" width="125" height="36">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="/install/">Install</a>
+    <a href="/compare/">Compare</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<p class="crumb"><a href="/">Dakort</a> <span aria-hidden="true">/</span> Claude Code on your phone</p>
+<article>
+<h1 id="claude-code-on-your-phone">Claude Code on your phone</h1>
+<p class="lede">To use Claude Code from your phone, run Dakort on your computer and open the same page on the phone over Tailscale, a private network between your own devices. You scan a one-time QR code from the Other devices panel, and the phone opens Dakort logged in, with your projects, sessions and files.</p>
+<p>The agents keep running on the computer. The phone is a window onto them, not a second computer, so the computer has to stay on.</p>
+<h2 id="set-it-up">Set it up</h2>
+<p>Tailscale is free for personal use and needs no router settings, no port forwarding and no public address. Only devices signed in to your Tailscale account can see the computer at all.</p>
+<ol><li>Install Tailscale on the computer and on the phone, from tailscale.com/download or the app store, and sign both in with the same account.</li><li>In Dakort on the computer, open <strong>Other devices</strong> in the settings (the gear). It shows a QR code.</li><li>Scan it with the phone's camera. Dakort opens on the phone, logged in, with no password to choose or type.</li></ol>
+<p>A code works once, for ten minutes, and the panel makes a new one when you need it. If Tailscale is off or missing, the panel says so. Dakort picks Tailscale up when it is installed later.</p>
+<p>For a device without a camera, the panel also shows the computer's address. Open it there and log in with a password, set in the same panel.</p>
+<h2 id="add-it-to-the-home-screen">Add it to the home screen</h2>
+<p>Once the phone is logged in, add the page to the home screen and Dakort opens full screen, with its own icon, like an app.</p>
+<ul><li><strong>iPhone:</strong> Share, then Add to Home Screen.</li><li><strong>Android:</strong> the browser menu, then Add to Home screen or Install. The install offer on Android needs HTTPS, so run <code>dakort setup -https</code> first.</li></ul>
+<h2 id="what-it-looks-like-on-a-phone">What it looks like on a phone</h2>
+<p>The same page in one pane. The explorer is a drawer, and the session tabs are the same as on the computer. The terminal takes the screen too, with a row of the keys a phone lacks: Esc, Ctrl, Tab and the arrows. Light and dark themes both work.</p>
+<p>If Claude Code or Codex asks you to sign in again, the page shows the agent's own sign-in link, and that works from the phone as well.</p>
+<h2 id="https-and-the-lock-icon">HTTPS and the lock icon</h2>
+<p>The connection is encrypted by Tailscale itself, and the page goes over plain HTTP inside it. For HTTPS on the tailnet, with the lock icon, <code>dakort setup -https</code> puts Dakort behind Tailscale Serve. That needs HTTPS certificates enabled in your Tailscale admin console.</p>
+<h2 id="without-tailscale">Without Tailscale</h2>
+<p>On a home network you can instead run <code>dakort setup -expose 192.168.1.20:3002</code>, with the computer's own address on that network. Anyone on the network then gets the login page, and the password is all that stands between them and the computer, so Tailscale is the better way. Five wrong passwords close the login for five minutes.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-claude-code-exposed-to-the-internet">Is Claude Code exposed to the internet?</h3>
+<p>No. Dakort listens on the computer and its Tailscale addresses only. Only devices signed in to your Tailscale account can reach it.</p>
+<h3 id="does-the-computer-have-to-stay-on">Does the computer have to stay on?</h3>
+<p>Yes. The agents run on the computer, and the phone is a window onto them.</p>
+<h3 id="do-i-need-a-password-on-the-phone">Do I need a password on the phone?</h3>
+<p>No. Scanning the one-time QR code logs the phone in. A password is optional, for devices without a camera.</p>
+<h3 id="does-it-work-with-codex-on-the-phone-too">Does it work with Codex on the phone too?</h3>
+<p>Yes. The phone shows the same page as the computer, with Claude Code and Codex sessions.</p>
+<h3 id="what-if-the-phone-asks-me-to-log-in-again">What if the phone asks me to log in again?</h3>
+<p>The browser lost its cookie, after a cleared history or in a new browser. Scan a fresh code from Other devices on the computer, or log in with the password if you set one.</p>
+<section class="install" aria-labelledby="install">
+<h2 id="install">Install</h2>
+<div class="code"><span class="lang">sh</span><pre><code># macOS
+brew install dakort-app/tap/dakort &amp;&amp; dakort setup
+
+# Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+# Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup</code></pre></div>
+<p><code>dakort setup</code> starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the <a href="/install/">install page</a>. Source, releases and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>.</p>
+</section>
+</article>
+</main>
+<footer class="site">
+  <nav aria-label="All pages">
+    <p class="label">Questions this site answers</p>
+    <ul>
+      <li><a href="/claude-code-gui/">What is the best GUI for Claude Code?</a></li>
+      <li><a href="/claude-code-on-your-phone/" aria-current="page">How do I use Claude Code from my phone?</a></li>
+      <li><a href="/claude-code-and-codex-together/">Can I use Claude Code and Codex in one app?</a></li>
+      <li><a href="/multiple-claude-code-sessions/">How do I manage multiple Claude Code sessions across projects?</a></li>
+      <li><a href="/claude-desktop-alternative/">Is there a Claude Desktop alternative that shows my terminal sessions?</a></li>
+      <li><a href="/cloudcli-alternative/">What is an alternative to CloudCLI (Claude Code UI)?</a></li>
+      <li><a href="/opcode-alternative/">What is an alternative to opcode (formerly Claudia)?</a></li>
+      <li><a href="/claude-code-latex/">How do I use Claude Code with LaTeX and see the PDF?</a></li>
+      <li><a href="/security/">Is Dakort safe to run, and what can reach it?</a></li>
+      <li><a href="/install/">How do I install Dakort?</a></li>
+      <li><a href="/compare/">How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?</a></li>
+    </ul>
+  </nav>
+  <p>Dakort is an independent, open-source project under the MIT license. It is not affiliated with Anthropic or OpenAI. Claude Code and Codex are their trademarks.</p>
+  <p><a href="https://github.com/dakort-app/dakort" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a> &middot; <a href="https://github.com/dakort-app/dakort/issues" rel="noopener">Issues</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

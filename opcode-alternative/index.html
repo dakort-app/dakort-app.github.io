@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>opcode (formerly Claudia) alternative | Dakort</title>
+<meta name="description" content="opcode is a desktop app for Claude Code with custom agents and checkpoints. Dakort is a browser page for Claude Code and Codex that also runs on a phone.">
+<link rel="canonical" href="https://dakort-app.github.io/opcode-alternative/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14170e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dakort">
+<meta property="og:title" content="opcode (formerly Claudia) alternative | Dakort">
+<meta property="og:description" content="opcode is a desktop app for Claude Code with custom agents and checkpoints. Dakort is a browser page for Claude Code and Codex that also runs on a phone.">
+<meta property="og:url" content="https://dakort-app.github.io/opcode-alternative/">
+<meta property="og:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dakort: Claude Code and Codex projects as browser tabs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="opcode (formerly Claudia) alternative | Dakort">
+<meta name="twitter:description" content="opcode is a desktop app for Claude Code with custom agents and checkpoints. Dakort is a browser page for Claude Code and Codex that also runs on a phone.">
+<meta name="twitter:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "opcode (formerly Claudia) alternative | Dakort",
+   "description": "opcode is a desktop app for Claude Code with custom agents and checkpoints. Dakort is a browser page for Claude Code and Codex that also runs on a phone.",
+   "url": "https://dakort-app.github.io/opcode-alternative/",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Dakort",
+    "url": "https://dakort-app.github.io/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is opcode the same as Claudia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. opcode's first release, v0.1.0 in August 2025, shipped as Claudia. The next one, v0.2.0, carries the opcode name."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Dakort have custom agents like opcode?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Dakort runs Claude Code and Codex as they are, with model, effort and permission mode set per session."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use Dakort on my phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Open Other devices on the computer and scan the one-time QR code with the phone, over Tailscale."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What license is each under?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dakort is MIT. opcode is AGPL-3.0. <section class=\"install\" aria-labelledby=\"install\">"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/" aria-label="Dakort home">
+    <picture>
+      <source srcset="/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src="/assets/logo-dark.png" alt="Dakort" width="125" height="36">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="/install/">Install</a>
+    <a href="/compare/">Compare</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<p class="crumb"><a href="/">Dakort</a> <span aria-hidden="true">/</span> opcode alternative</p>
+<article>
+<h1 id="an-alternative-to-opcode-formerly-claudia">An alternative to opcode (formerly Claudia)</h1>
+<p class="lede">Dakort is an alternative to opcode for people who want a page in the browser rather than a desktop app, with Codex as well as Claude Code and the same page on their phone. opcode, formerly Claudia, is a desktop app for Claude Code built with Tauri, with custom agents, a usage dashboard, MCP server management and session checkpoints.</p>
+<p>The two overlap less than their names suggest. opcode is a toolkit around Claude Code. Dakort is a workspace for running many projects with the files in view.</p>
+<h2 id="what-opcode-does-well">What opcode does well</h2>
+<p>From the opcode README:</p>
+<ul><li><strong>Custom agents.</strong> Create agents with their own system prompts, models and file and network permissions, and run them in the background with logs of each run.</li><li><strong>Usage analytics.</strong> Cost and tokens by model, project and date, with charts and export.</li><li><strong>MCP server management.</strong> Add servers from the UI or from JSON, test connections, and import from Claude Desktop.</li><li><strong>Checkpoints.</strong> Make checkpoints in a session, browse them on a branching timeline, restore one, fork from it, and diff between them.</li><li><strong>CLAUDE.md editing.</strong> A built-in editor with live preview, and a scanner that finds every CLAUDE.md in your projects.</li><li><strong>Privacy.</strong> It keeps data on your machine and has no telemetry.</li></ul>
+<h2 id="where-dakort-differs">Where Dakort differs</h2>
+<ul><li><strong>Browser, desktop and phone.</strong> Dakort is a page in your browser, served by a small server on your computer. The same page opens on your phone over Tailscale, logged in by a one-time QR code.</li><li><strong>Claude Code and Codex.</strong> Both agents' sessions sit side by side in each project. opcode's README covers Claude Code.</li><li><strong>Projects as browser tabs.</strong> Each project is a browser tab, and its icon changes when an agent finishes.</li><li><strong>Files beside the agent.</strong> Code you can edit, PDFs with SyncTeX both ways, Word, Excel, CSV, images, video, audio and archives, re-rendered when the agent changes them.</li><li><strong>Terminal sessions live.</strong> Sessions you drive in the terminal show as they go, and sessions started in Dakort resume in the terminal.</li><li><strong>Install.</strong> Homebrew on macOS, Scoop on Windows, a .deb, .rpm or .tar.gz on Linux. opcode's README documents building from source with Rust and Bun, and its release page has builds from August 2025 (v0.2.0).</li><li><strong>License.</strong> Dakort is MIT. opcode is AGPL-3.0.</li></ul>
+<h2 id="side-by-side">Side by side</h2>
+<div class="table"><table><thead><tr><th></th><th>opcode</th><th>Dakort</th></tr></thead><tbody><tr><td>Form</td><td>Desktop app (Tauri)</td><td>Go server and a browser page</td></tr><tr><td>Agents</td><td>Claude Code</td><td>Claude Code, Codex</td></tr><tr><td>Phone</td><td>Not covered in its README</td><td>Same page over Tailscale</td></tr><tr><td>Custom agents</td><td>Yes</td><td>No</td></tr><tr><td>Checkpoints and timeline</td><td>Yes</td><td>No</td></tr><tr><td>Usage</td><td>Cost and token dashboard</td><td>Context fill and cache warmth per session</td></tr><tr><td>MCP management</td><td>Yes</td><td>No</td></tr><tr><td>Files beside the chat</td><td>Not covered in its README</td><td>Code, PDF, Word, Excel, CSV, media, archives</td></tr><tr><td>License</td><td>AGPL-3.0</td><td>MIT</td></tr></tbody></table></div>
+<p>opcode facts are from its <a href="https://github.com/winfunc/opcode" rel="noopener">README</a> and release page as read on 30 November 2026.</p>
+<h2 id="which-to-pick">Which to pick</h2>
+<p>Pick opcode if you want custom agents, checkpoints you can fork and diff, a cost dashboard, or an MCP manager in a desktop window. Pick Dakort if you want your projects as browser tabs, Codex alongside Claude Code, the files the agent changes in view, and the same page on your phone.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-opcode-the-same-as-claudia">Is opcode the same as Claudia?</h3>
+<p>Yes. opcode's first release, v0.1.0 in August 2025, shipped as Claudia. The next one, v0.2.0, carries the opcode name.</p>
+<h3 id="does-dakort-have-custom-agents-like-opcode">Does Dakort have custom agents like opcode?</h3>
+<p>No. Dakort runs Claude Code and Codex as they are, with model, effort and permission mode set per session.</p>
+<h3 id="can-i-use-dakort-on-my-phone">Can I use Dakort on my phone?</h3>
+<p>Yes. Open Other devices on the computer and scan the one-time QR code with the phone, over Tailscale.</p>
+<h3 id="what-license-is-each-under">What license is each under?</h3>
+<p>Dakort is MIT. opcode is AGPL-3.0.</p>
+<section class="install" aria-labelledby="install">
+<h2 id="install">Install</h2>
+<div class="code"><span class="lang">sh</span><pre><code># macOS
+brew install dakort-app/tap/dakort &amp;&amp; dakort setup
+
+# Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+# Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup</code></pre></div>
+<p><code>dakort setup</code> starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the <a href="/install/">install page</a>. Source, releases and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>.</p>
+</section>
+</article>
+</main>
+<footer class="site">
+  <nav aria-label="All pages">
+    <p class="label">Questions this site answers</p>
+    <ul>
+      <li><a href="/claude-code-gui/">What is the best GUI for Claude Code?</a></li>
+      <li><a href="/claude-code-on-your-phone/">How do I use Claude Code from my phone?</a></li>
+      <li><a href="/claude-code-and-codex-together/">Can I use Claude Code and Codex in one app?</a></li>
+      <li><a href="/multiple-claude-code-sessions/">How do I manage multiple Claude Code sessions across projects?</a></li>
+      <li><a href="/claude-desktop-alternative/">Is there a Claude Desktop alternative that shows my terminal sessions?</a></li>
+      <li><a href="/cloudcli-alternative/">What is an alternative to CloudCLI (Claude Code UI)?</a></li>
+      <li><a href="/opcode-alternative/" aria-current="page">What is an alternative to opcode (formerly Claudia)?</a></li>
+      <li><a href="/claude-code-latex/">How do I use Claude Code with LaTeX and see the PDF?</a></li>
+      <li><a href="/security/">Is Dakort safe to run, and what can reach it?</a></li>
+      <li><a href="/install/">How do I install Dakort?</a></li>
+      <li><a href="/compare/">How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?</a></li>
+    </ul>
+  </nav>
+  <p>Dakort is an independent, open-source project under the MIT license. It is not affiliated with Anthropic or OpenAI. Claude Code and Codex are their trademarks.</p>
+  <p><a href="https://github.com/dakort-app/dakort" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a> &middot; <a href="https://github.com/dakort-app/dakort/issues" rel="noopener">Issues</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

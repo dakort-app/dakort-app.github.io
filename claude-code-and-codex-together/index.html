@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code and Codex in one app | Dakort</title>
+<meta name="description" content="Dakort puts Claude Code and Codex sessions side by side in one page, grouped by project, with the files beside them. It runs each agent&#x27;s own CLI.">
+<link rel="canonical" href="https://dakort-app.github.io/claude-code-and-codex-together/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14170e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dakort">
+<meta property="og:title" content="Claude Code and Codex in one app | Dakort">
+<meta property="og:description" content="Dakort puts Claude Code and Codex sessions side by side in one page, grouped by project, with the files beside them. It runs each agent&#x27;s own CLI.">
+<meta property="og:url" content="https://dakort-app.github.io/claude-code-and-codex-together/">
+<meta property="og:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dakort: Claude Code and Codex projects as browser tabs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code and Codex in one app | Dakort">
+<meta name="twitter:description" content="Dakort puts Claude Code and Codex sessions side by side in one page, grouped by project, with the files beside them. It runs each agent&#x27;s own CLI.">
+<meta name="twitter:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Claude Code and Codex in one app | Dakort",
+   "description": "Dakort puts Claude Code and Codex sessions side by side in one page, grouped by project, with the files beside them. It runs each agent's own CLI.",
+   "url": "https://dakort-app.github.io/claude-code-and-codex-together/",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Dakort",
+    "url": "https://dakort-app.github.io/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do I need both Claude Code and Codex?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Dakort works with Claude Code, with Codex, or with both."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Dakort need its own API key?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It runs the claude and codex CLIs you installed, so they use the plan or API key you already signed in with."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I start a Codex session in the terminal and continue it in Dakort?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Dakort reads the CLIs' own session files, so terminal sessions show up live, and sessions started in Dakort can be resumed in the terminal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Dakort support other agents?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dakort supports Claude Code and Codex. <section class=\"install\" aria-labelledby=\"install\">"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/" aria-label="Dakort home">
+    <picture>
+      <source srcset="/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src="/assets/logo-dark.png" alt="Dakort" width="125" height="36">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="/install/">Install</a>
+    <a href="/compare/">Compare</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<p class="crumb"><a href="/">Dakort</a> <span aria-hidden="true">/</span> Claude Code and Codex together</p>
+<article>
+<h1 id="claude-code-and-codex-in-one-app">Claude Code and Codex in one app</h1>
+<p class="lede">Yes. Dakort shows Claude Code and Codex sessions in one page, grouped by project, so a project's sessions from either agent are tabs inside the same browser tab, with the project's files beside them.</p>
+<p>Each agent runs through its own official CLI under its own login. Dakort is the page around them and has no keys or accounts of its own.</p>
+<h2 id="why-one-page">Why one page</h2>
+<p>Codex's apps have a shape of their own, so someone on both agents learns two of everything. In Dakort both agents share one layout: the same project tabs, the same session tabs, the same files and terminals, and the same tab icon when one of them finishes.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>The server reads the session files Claude Code and Codex keep, and watches them, so a session started in a terminal shows up as it goes. Each message you send runs one turn: <code>claude -p --resume</code> for Claude Code, Codex's app-server for Codex. The result streams to the page.</p>
+<p>Each session has its own model, effort and permission mode. Permission requests from either agent show as cards with Allow and Deny.</p>
+<h2 id="what-each-agent-needs">What each agent needs</h2>
+<div class="table"><table><thead><tr><th>Agent</th><th>Plan</th><th>Install</th></tr></thead><tbody><tr><td>Claude Code</td><td>Claude Pro, Max, Team or Enterprise, or an API key. The free plan does not include it.</td><td><code>curl -fsSL https://claude.ai/install.sh | bash</code> on macOS and Linux, then run <code>claude</code> in a project folder and sign in</td></tr><tr><td>Codex</td><td>ChatGPT Plus, Pro, Business, Edu or Enterprise, or an API key</td><td><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code> on macOS and Linux, then run <code>codex</code> and choose "Sign in with ChatGPT"</td></tr></tbody></table></div>
+<p>On Windows, Claude Code installs with <code>irm https://claude.ai/install.ps1 | iex</code> in PowerShell, and Codex with <code>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code>.</p>
+<p>If you install an agent after Dakort, run <code>dakort setup</code> again so it finds it. If you send a message to an agent that is not installed, the page says which command to run.</p>
+<h2 id="signing-in-again">Signing in again</h2>
+<p>Claude's login lasts about a month, so expect a sign-in now and then. The page offers it: it shows the agent's own sign-in link, then either takes the code the Claude page gives you or shows the code the Codex page asks for. Both work from a phone.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="do-i-need-both-claude-code-and-codex">Do I need both Claude Code and Codex?</h3>
+<p>No. Dakort works with Claude Code, with Codex, or with both.</p>
+<h3 id="does-dakort-need-its-own-api-key">Does Dakort need its own API key?</h3>
+<p>No. It runs the claude and codex CLIs you installed, so they use the plan or API key you already signed in with.</p>
+<h3 id="can-i-start-a-codex-session-in-the-terminal-and-continue-it-in-dakort">Can I start a Codex session in the terminal and continue it in Dakort?</h3>
+<p>Yes. Dakort reads the CLIs' own session files, so terminal sessions show up live, and sessions started in Dakort can be resumed in the terminal.</p>
+<h3 id="does-dakort-support-other-agents">Does Dakort support other agents?</h3>
+<p>Dakort supports Claude Code and Codex.</p>
+<section class="install" aria-labelledby="install">
+<h2 id="install">Install</h2>
+<div class="code"><span class="lang">sh</span><pre><code># macOS
+brew install dakort-app/tap/dakort &amp;&amp; dakort setup
+
+# Windows (Scoop)
+scoop bucket add dakort https://github.com/dakort-app/scoop-bucket
+scoop install dakort; dakort setup
+
+# Linux: a .deb, .rpm or .tar.gz from the release page, then
+dakort setup</code></pre></div>
+<p><code>dakort setup</code> starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the <a href="/install/">install page</a>. Source, releases and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>.</p>
+</section>
+</article>
+</main>
+<footer class="site">
+  <nav aria-label="All pages">
+    <p class="label">Questions this site answers</p>
+    <ul>
+      <li><a href="/claude-code-gui/">What is the best GUI for Claude Code?</a></li>
+      <li><a href="/claude-code-on-your-phone/">How do I use Claude Code from my phone?</a></li>
+      <li><a href="/claude-code-and-codex-together/" aria-current="page">Can I use Claude Code and Codex in one app?</a></li>
+      <li><a href="/multiple-claude-code-sessions/">How do I manage multiple Claude Code sessions across projects?</a></li>
+      <li><a href="/claude-desktop-alternative/">Is there a Claude Desktop alternative that shows my terminal sessions?</a></li>
+      <li><a href="/cloudcli-alternative/">What is an alternative to CloudCLI (Claude Code UI)?</a></li>
+      <li><a href="/opcode-alternative/">What is an alternative to opcode (formerly Claudia)?</a></li>
+      <li><a href="/claude-code-latex/">How do I use Claude Code with LaTeX and see the PDF?</a></li>
+      <li><a href="/security/">Is Dakort safe to run, and what can reach it?</a></li>
+      <li><a href="/install/">How do I install Dakort?</a></li>
+      <li><a href="/compare/">How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?</a></li>
+    </ul>
+  </nav>
+  <p>Dakort is an independent, open-source project under the MIT license. It is not affiliated with Anthropic or OpenAI. Claude Code and Codex are their trademarks.</p>
+  <p><a href="https://github.com/dakort-app/dakort" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a> &middot; <a href="https://github.com/dakort-app/dakort/issues" rel="noopener">Issues</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>

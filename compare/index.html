@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakort vs T3 Code, Verre, CloudCLI and Claude Desktop | Dakort</title>
+<meta name="description" content="How Dakort compares with T3 Code, Verre, CloudCLI, Claude Desktop and the Codex app on size, sessions, files, phone, account, agents and license.">
+<link rel="canonical" href="https://dakort-app.github.io/compare/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14170e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dakort">
+<meta property="og:title" content="Dakort vs T3 Code, Verre, CloudCLI and Claude Desktop | Dakort">
+<meta property="og:description" content="How Dakort compares with T3 Code, Verre, CloudCLI, Claude Desktop and the Codex app on size, sessions, files, phone, account, agents and license.">
+<meta property="og:url" content="https://dakort-app.github.io/compare/">
+<meta property="og:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Dakort: Claude Code and Codex projects as browser tabs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dakort vs T3 Code, Verre, CloudCLI and Claude Desktop | Dakort">
+<meta name="twitter:description" content="How Dakort compares with T3 Code, Verre, CloudCLI, Claude Desktop and the Codex app on size, sessions, files, phone, account, agents and license.">
+<meta name="twitter:image" content="https://dakort-app.github.io/assets/social-preview.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Dakort vs T3 Code, Verre, CloudCLI and Claude Desktop | Dakort",
+   "description": "How Dakort compares with T3 Code, Verre, CloudCLI, Claude Desktop and the Codex app on size, sessions, files, phone, account, agents and license.",
+   "url": "https://dakort-app.github.io/compare/",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Dakort",
+    "url": "https://dakort-app.github.io/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Which one should I pick?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pick Dakort if you want your terminal sessions and the files they touch in a browser tab, with no account and nothing else to install. Pick T3 Code if you want native phone apps with push notifications, or Verre if you run many different agents."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is Dakort so small?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is written in Go, so the server and the web page ship as one static binary with two dependencies. There is no Electron and no Node."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="brand" href="/" aria-label="Dakort home">
+    <picture>
+      <source srcset="/assets/logo-light.png" media="(prefers-color-scheme: light)">
+      <img src="/assets/logo-dark.png" alt="Dakort" width="125" height="36">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="/install/">Install</a>
+    <a href="/compare/">Compare</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<p class="crumb"><a href="/">Dakort</a> <span aria-hidden="true">/</span> Compare</p>
+<article>
+<h1 id="how-dakort-compares">How Dakort compares</h1>
+<p class="lede">Dakort is a single 6 MB Go binary that shows your own Claude Code and Codex sessions in the browser you already have open, live in both directions with the terminal, with the files the agent changes beside the chat. Here is how it lines up against the other ways to run these agents.</p>
+<div class="table"><table><thead><tr><th></th><th><strong>Dakort</strong></th><th>T3 Code</th><th>Verre</th><th>CloudCLI</th><th>Claude Desktop, Codex app</th></tr></thead><tbody><tr><td>What you install</td><td>One Go binary, 6 MB</td><td>Electron app, 226 MB (Mac)</td><td>Rust app, about 14 MB, on the system WebView</td><td>Node.js server</td><td>Electron apps, up to about 500 MB</td></tr><tr><td>Where it runs</td><td>The browser you have open</td><td>Its own window</td><td>Its own window</td><td>A browser</td><td>Their own windows</td></tr><tr><td>Terminal sessions</td><td>Live, both ways</td><td>Imported once</td><td>Listed from the CLIs</td><td>Read from history</td><td>Claude Desktop imports them after the terminal closes</td></tr><tr><td>Files beside the agent</td><td>Code, PDF with SyncTeX, Word, Excel, CSV, images</td><td>Not listed</td><td>Diffs</td><td>Not listed</td><td>Not listed</td></tr><tr><td>Phone</td><td>Same page over Tailscale, QR login</td><td>Native iOS and Android apps</td><td>Pairs over Tailscale or LAN</td><td>Responsive web page</td><td>Through Anthropic's or OpenAI's relay</td></tr><tr><td>Account</td><td>None</td><td>Needed for its relay</td><td>None found</td><td>None to self-host</td><td>Your Claude or ChatGPT account</td></tr><tr><td>Agents</td><td>Claude Code, Codex</td><td>11+</td><td>22, plus any ACP agent</td><td>Claude Code, Codex, Cursor, OpenCode</td><td>One vendor each</td></tr><tr><td>License</td><td>MIT</td><td>MIT</td><td>MIT</td><td>AGPL-3.0</td><td>Closed</td></tr></tbody></table></div>
+<p>Where they win: T3 Code has native phone apps with push notifications, Verre and T3 Code run many more agents, and the vendors' apps come with your plan. "Not listed" means we did not find it in their docs. Checked December 2026, corrections welcome.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="which-one-should-i-pick">Which one should I pick?</h3>
+<p>Pick Dakort if you want your terminal sessions and the files they touch in a browser tab, with no account and nothing else to install. Pick T3 Code if you want native phone apps with push notifications, or Verre if you run many different agents.</p>
+<h3 id="why-is-dakort-so-small">Why is Dakort so small?</h3>
+<p>It is written in Go, so the server and the web page ship as one static binary with two dependencies. There is no Electron and no Node.</p>
+</article>
+</main>
+<footer class="site">
+  <nav aria-label="All pages">
+    <p class="label">Questions this site answers</p>
+    <ul>
+      <li><a href="/claude-code-gui/">What is the best GUI for Claude Code?</a></li>
+      <li><a href="/claude-code-on-your-phone/">How do I use Claude Code from my phone?</a></li>
+      <li><a href="/claude-code-and-codex-together/">Can I use Claude Code and Codex in one app?</a></li>
+      <li><a href="/multiple-claude-code-sessions/">How do I manage multiple Claude Code sessions across projects?</a></li>
+      <li><a href="/claude-desktop-alternative/">Is there a Claude Desktop alternative that shows my terminal sessions?</a></li>
+      <li><a href="/cloudcli-alternative/">What is an alternative to CloudCLI (Claude Code UI)?</a></li>
+      <li><a href="/opcode-alternative/">What is an alternative to opcode (formerly Claudia)?</a></li>
+      <li><a href="/claude-code-latex/">How do I use Claude Code with LaTeX and see the PDF?</a></li>
+      <li><a href="/security/">Is Dakort safe to run, and what can reach it?</a></li>
+      <li><a href="/install/">How do I install Dakort?</a></li>
+      <li><a href="/compare/" aria-current="page">How does Dakort compare with T3 Code, Verre, CloudCLI and Claude Desktop?</a></li>
+    </ul>
+  </nav>
+  <p>Dakort is an independent, open-source project under the MIT license. It is not affiliated with Anthropic or OpenAI. Claude Code and Codex are their trademarks.</p>
+  <p><a href="https://github.com/dakort-app/dakort" rel="noopener">Source on GitHub</a> &middot; <a href="https://github.com/dakort-app/dakort/discussions" rel="noopener">Discussions</a> &middot; <a href="https://github.com/dakort-app/dakort/issues" rel="noopener">Issues</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>
