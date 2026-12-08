@@ -5,11 +5,11 @@ Source: https://dakort-app.github.io/
 
 ---
 
-## Dakort: Claude Code and Codex in your browser, in one Go binary
+## Dakort: An ultra-lightweight agent workspace for the browser written in Go
 
 URL: https://dakort-app.github.io/
 
-## Claude Code and Codex in your browser, in one 6 MB Go binary
+## An ultra-lightweight agent workspace for the browser written in Go
 
 Dakort is an open-source page around Claude Code and Codex that runs on your own computer and opens in your browser. Each project is a browser tab, its sessions are tabs inside it, and the files the agent is working on open beside the conversation.
 
