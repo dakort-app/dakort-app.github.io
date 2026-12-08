@@ -128,6 +128,8 @@ scoop install dakort; dakort setup
 dakort setup</code></pre></div>
 <p><code>dakort setup</code> starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the <a href="/install/">install page</a>. Source, releases and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>.</p>
 </section>
+<h2 id="see-it-in-35-seconds">See it in 35 seconds</h2>
+<video src="/assets/dakort-demo.mp4" poster="/assets/hero.png" controls muted playsinline preload="none" width="100%" aria-label="Dakort in 35 seconds: browser tabs per project, files beside the agent, a LaTeX PDF with click-to-source, and the same session on a phone"></video>
 <h2 id="how-it-works">How it works</h2>
 <p>Dakort is a small server on your computer and a page in your browser. The server reads the session files Claude Code and Codex already keep, and watches them, so a session you start in a terminal shows up in Dakort as it goes. Each message you send runs the CLI for one turn in the project's folder, <code>claude -p --resume</code> or Codex's app-server, and streams the result to the page.</p>
 <p>It is one Go binary with the page inside and two dependencies: a 6 MB download, ready in about half a second, about 60 MB of memory with 16 projects and 459 sessions open. No Electron, no Node, nothing else to install. The CLIs run only while a turn runs. Dakort has no account or keys of its own, so the agents use your own Claude or ChatGPT plan, or an API key.</p>

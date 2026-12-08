@@ -37,6 +37,9 @@ dakort setup
 
 
 
+### See it in 35 seconds
+
+
 ### How it works
 
 Dakort is a small server on your computer and a page in your browser. The server reads the session files Claude Code and Codex already keep, and watches them, so a session you start in a terminal shows up in Dakort as it goes. Each message you send runs the CLI for one turn in the project's folder, `claude -p --resume` or Codex's app-server, and streams the result to the page.
