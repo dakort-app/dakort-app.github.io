@@ -16,7 +16,6 @@ For Claude Code and Codex. A 6 MB download. Ready in half a second.
 **No account. No telemetry. MIT.**
 
 
-
 ### Install
 
 ```sh

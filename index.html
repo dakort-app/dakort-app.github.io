@@ -113,7 +113,6 @@
 <h1 id="an-ultra-lightweight-agent-workspace-for-the-browser-written-in-go">An ultra-lightweight agent workspace for the browser written in Go</h1>
 <p class="lede">For Claude Code and Codex. A 6 MB download. Ready in half a second.</p>
 <p><strong>No account. No telemetry. MIT.</strong></p>
-<figure class="wide"><img src="/assets/hero.png" alt="Dakort, half dark and half light: a Claude Code session in the demo-app project with App.tsx open beside it" width="2400" height="1713" decoding="async"></figure>
 <section class="install" aria-labelledby="install">
 <h2 id="install">Install</h2>
 <div class="code"><span class="lang">sh</span><pre><code># macOS
@@ -128,7 +127,7 @@ dakort setup</code></pre></div>
 <p><code>dakort setup</code> starts Dakort when you log in and opens it in your browser. You need Claude Code or Codex installed and signed in. Step by step, with uninstalling, on the <a href="/install/">install page</a>. Source, releases and issues are on <a href="https://github.com/dakort-app/dakort" rel="noopener">GitHub</a>.</p>
 </section>
 <h2 id="see-it-in-35-seconds">See it in 35 seconds</h2>
-<video src="/assets/dakort-demo.mp4" poster="/assets/hero.png" controls muted playsinline preload="none" width="100%" aria-label="Dakort in 35 seconds: browser tabs per project, files beside the agent, a LaTeX PDF with click-to-source, and the same session on a phone"></video>
+<video src="/assets/dakort-demo.mp4#t=0.1" controls muted playsinline preload="metadata" width="100%" aria-label="Dakort in 35 seconds: browser tabs per project, files beside the agent, a LaTeX PDF with click-to-source, and the same session on a phone"></video>
 <h2 id="how-it-works">How it works</h2>
 <p>Dakort is a small server on your computer. You use it in your browser. It reads the session files that Claude Code and Codex already keep. A session you start in a terminal shows up in Dakort while it runs. Each message you send runs the CLI for one turn in the project folder. Dakort streams the reply to the page.</p>
 <p>Dakort is one Go binary with the page inside. The download is 6 MB. It is ready in about half a second. It uses about 60 MB of memory with 16 projects and 459 sessions open. You install nothing else. Dakort has no account or keys of its own. The agents use your own Claude or ChatGPT plan or an API key.</p>
