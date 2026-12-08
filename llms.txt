@@ -1,12 +1,12 @@
 # Dakort
 
-> Dakort is an open-source web UI for Claude Code and Codex. Each project is a browser tab, and the files the agent changes open beside the chat.
+> Dakort is an ultra-lightweight agent workspace for Claude Code and Codex. It is written in Go, runs in your browser and is a 6 MB download.
 
 Dakort is a small server on your own computer and a page in your browser. It runs the official `claude` and `codex` CLIs for each turn under the user's own login and plan, has no account or keys of its own, listens on localhost and the user's Tailscale addresses only, and its only outbound request is an update check against GitHub's releases. MIT license. macOS, Windows and Linux.
 
 ## Docs
 
-- [What is Dakort?](https://dakort-app.github.io/): Dakort is an open-source web UI for Claude Code and Codex. Each project is a browser tab, and the files the agent changes open beside the chat.
+- [What is Dakort?](https://dakort-app.github.io/): Dakort is an ultra-lightweight agent workspace for Claude Code and Codex. It is written in Go, runs in your browser and is a 6 MB download.
 - [What is the best GUI for Claude Code?](https://dakort-app.github.io/claude-code-gui/): Dakort is a web UI for Claude Code that runs on your computer. Projects are browser tabs, sessions are tabs inside them, and files open beside the chat.
 - [How do I use Claude Code from my phone?](https://dakort-app.github.io/claude-code-on-your-phone/): Run Dakort on your computer and open the same page on your phone over Tailscale. Scan a one-time QR code and the phone is logged in.
 - [Can I use Claude Code and Codex in one app?](https://dakort-app.github.io/claude-code-and-codex-together/): Dakort puts Claude Code and Codex sessions side by side in one page, grouped by project, with the files beside them. It runs each agent's own CLI.

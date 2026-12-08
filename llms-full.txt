@@ -11,9 +11,7 @@ URL: https://dakort-app.github.io/
 
 ## An ultra-lightweight agent workspace for the browser written in Go
 
-Dakort is an open-source page around Claude Code and Codex that runs on your own computer and opens in your browser. Each project is a browser tab, its sessions are tabs inside it, and the files the agent is working on open beside the conversation.
-
-When an agent finishes, the browser tab's icon changes, so the tab strip alone tells you which project wants you. The same page opens on your phone over Tailscale.
+For Claude Code and Codex. A 6 MB download. Ready in half a second.
 
 **No account. No telemetry. MIT.**
 
@@ -42,43 +40,43 @@ dakort setup
 
 ### How it works
 
-Dakort is a small server on your computer and a page in your browser. The server reads the session files Claude Code and Codex already keep, and watches them, so a session you start in a terminal shows up in Dakort as it goes. Each message you send runs the CLI for one turn in the project's folder, `claude -p --resume` or Codex's app-server, and streams the result to the page.
+Dakort is a small server on your computer. You use it in your browser. It reads the session files that Claude Code and Codex already keep. A session you start in a terminal shows up in Dakort while it runs. Each message you send runs the CLI for one turn in the project folder. Dakort streams the reply to the page.
 
-It is one Go binary with the page inside and two dependencies: a 6 MB download, ready in about half a second, about 60 MB of memory with 16 projects and 459 sessions open. No Electron, no Node, nothing else to install. The CLIs run only while a turn runs. Dakort has no account or keys of its own, so the agents use your own Claude or ChatGPT plan, or an API key.
+Dakort is one Go binary with the page inside. The download is 6 MB. It is ready in about half a second. It uses about 60 MB of memory with 16 projects and 459 sessions open. You install nothing else. Dakort has no account or keys of its own. The agents use your own Claude or ChatGPT plan or an API key.
 
 
 ### What you get
 
-- **Projects as browser tabs.** Each with its own session tabs and files. A project whose agent is working, or has finished since you looked, shows it in its row, its session tab and the browser's tab icon.
-- **Claude Code and Codex.** Model, effort and permission mode per session. Permission requests are cards: Allow or Deny.
-- **Files beside the agent.** Code, editable and saved with Ctrl+S. PDFs with search and SyncTeX both ways. Word documents as pages. Excel workbooks as sheets. CSV as tables. Images, SVG, video, audio. Archives as a tree. A file the agent changes re-renders at once.
-- **What changed, as git sees it.** Changed files coloured in the explorer as VS Code does, and a Changes list of what is not pushed yet, with a diff against the remote.
-- **Terminals.** A panel under the editor with as many shells as you like in the project's folder.
-- **An eye on cost.** Each session shows how full its context is and how long its prompt cache stays warm.
-- **Alongside the terminal.** A session you drive in the terminal shows live, and one started in Dakort can be resumed in the terminal.
-- **The same page on a phone.** One pane, the explorer as a drawer, the same tabs. Light and dark themes.
+- **A tab per project.** Each project has its own session tabs and files. The browser tab icon turns green when an agent finishes.
+- **Claude Code and Codex.** Pick the model, effort and permission mode per session. Permission requests show as Allow and Deny cards.
+- **Files next to the chat.** Edit code and save with Ctrl+S. Read PDFs with search and SyncTeX. See Word, Excel, CSV, images, video and audio. A file the agent changes updates at once.
+- **Git changes.** The explorer colours changed files. The Changes list shows what is not pushed yet and the diff of each file.
+- **Terminals.** Open as many shells as you want in the project folder.
+- **Context meter.** See how full each session is. See how long its prompt cache stays warm.
+- **Works with your terminal.** A terminal session shows up live. You can resume a Dakort session in the terminal.
+- **Your phone.** Open the same page on your phone over Tailscale. Light and dark themes.
 
 ### FAQ
 
 #### Is Dakort free?
 
-Yes. Dakort is open source under the MIT license. It has no account or keys of its own. Claude Code needs a Claude Pro, Max, Team or Enterprise plan or an API key, and Codex needs a ChatGPT Plus, Pro, Business, Edu or Enterprise plan or an API key.
+Yes. Dakort is open source under the MIT license. It has no account or keys of its own. Claude Code needs a Claude Pro, Max, Team or Enterprise plan or an API key. Codex needs a ChatGPT Plus, Pro, Business, Edu or Enterprise plan or an API key.
 
 #### Does it change my Claude Code or Codex setup?
 
-No. It reads the session files the CLIs keep and runs the CLIs for each turn, so the sessions are written by the CLIs, as in a terminal. Uninstalling removes the service and leaves your sessions where they were. If neither CLI is installed, `dakort setup` asks which one you want and runs that vendor's own installer.
+No. Dakort reads the session files the CLIs keep. It runs the CLIs for each turn, so the CLIs write the sessions as they do in a terminal. Uninstalling Dakort removes its service and leaves your sessions in place. If you have neither CLI, `dakort setup` asks which one you want. Then it runs that vendor's own installer.
 
 #### Does the computer have to stay on?
 
-Yes. The agents run on it, and Dakort is the page in front of them. The phone is a window, not a second computer.
+Yes. The agents run on your computer. Your phone only shows the page.
 
 #### Which systems does it run on?
 
-macOS, Windows and Linux. Homebrew on macOS, Scoop or a zip on Windows, and a .deb, .rpm or .tar.gz on Linux, for amd64 and arm64.
+macOS, Windows and Linux on amd64 and arm64. Use Homebrew on macOS. Use Scoop or a zip on Windows. Use a .deb, .rpm or .tar.gz on Linux.
 
 #### Is Dakort made by Anthropic or OpenAI?
 
-No. Dakort is an independent project. It is not affiliated with Anthropic or OpenAI.
+No. Dakort is an independent project. It has no tie to Anthropic or OpenAI.
 
 ---
 
